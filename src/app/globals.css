@@ -1,1 +1,68 @@
 @import "tailwindcss";
+
+/* Єдине джерело значень дизайн-системи. Решта коду використовує лише ці токени. */
+@theme {
+  /* Кольори: скидаємо стандартну палітру Tailwind */
+  --color-*: initial;
+  --color-canvas: #faf4f6; /* фон сторінки */
+  --color-surface: #ffffff; /* картки й поля */
+  --color-line: #ebdde2; /* декоративні лінії й рамки карток (не межа поля!) */
+  --color-accent: #7a2e5a;
+  --color-accent-soft: #f3d5df; /* фон великого блоку-«канвасу» */
+  --color-ink: #231a1f; /* текст */
+  --color-ink-muted: #75656c; /* приглушений текст; межа поля й кнопки без заливки */
+  --color-danger: #b42318; /* помилка (запропоновано, на макеті не було) */
+  --color-selection: #2f80ff; /* рамка виділення «як у Figma» */
+
+  /* Радіуси */
+  --radius-*: initial;
+  --radius-control: 999px; /* кнопки, поля, чипи, теги */
+  --radius-card: 24px;
+  --radius-panel: 40px; /* великий блок-«канвас» */
+
+  /* Розміри тексту: розмір + висота рядка + трекінг + жирність */
+  --text-*: initial;
+  --text-caption: 0.75rem; /* 12 */
+  --text-caption--line-height: 1.5;
+  --text-caption--font-weight: 500;
+  --text-body-sm: 0.875rem; /* 14 */
+  --text-body-sm--line-height: 1.45;
+  --text-body-sm--font-weight: 400;
+  --text-body: 1rem; /* 16 */
+  --text-body--line-height: 1.5;
+  --text-body--font-weight: 400;
+  --text-lead: 1.125rem; /* 18 */
+  --text-lead--line-height: 1.55;
+  --text-lead--font-weight: 400;
+  --text-heading: 3.25rem; /* 52, заголовки секцій (з Figma) */
+  --text-heading--line-height: 1.1;
+  --text-heading--letter-spacing: -0.03em;
+  --text-heading--font-weight: 500;
+  --text-display: 3.75rem; /* 60, заголовок першого екрана */
+  --text-display--line-height: 1.12;
+  --text-display--letter-spacing: -0.03em;
+  --text-display--font-weight: 500;
+
+  /* Пропорції картинок */
+  --aspect-cover: 3 / 2; /* обкладинка картки роботи */
+  --aspect-cover-main: 6 / 5; /* обкладинка головної роботи */
+  --aspect-portrait: 17 / 20; /* портрет */
+  --aspect-panel: 9 / 11; /* блок-«канвас» на першому екрані */
+
+  /* Ширина контенту й відстань між великими секціями */
+  --container-content: 75rem; /* 1200 */
+  --spacing-section: 7rem; /* 112 */
+}
+
+/* Шрифти приходять змінними з fonts.ts */
+@theme inline {
+  --font-heading: var(--font-geologica), sans-serif;
+  --font-sans: var(--font-manrope), sans-serif;
+  --font-mono: var(--font-plex-mono), monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-canvas font-sans text-body text-ink antialiased;
+  }
+}

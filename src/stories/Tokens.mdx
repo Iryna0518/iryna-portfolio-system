@@ -1,0 +1,151 @@
+import { Meta, ColorPalette, ColorItem, Typeset } from "@storybook/addon-docs/blocks";
+
+<Meta title="Foundations/Tokens" />
+
+# Токени
+
+Усі значення живуть тільки в `@theme` у `src/app/globals.css`. Тут вони показані як зразки.
+
+## Кольори
+
+<ColorPalette>
+  <ColorItem
+    title="canvas"
+    subtitle="Фон сторінки"
+    colors={{ canvas: "var(--color-canvas)" }}
+  />
+  <ColorItem
+    title="surface"
+    subtitle="Картки й поля"
+    colors={{ surface: "var(--color-surface)" }}
+  />
+  <ColorItem
+    title="line"
+    subtitle="Декоративні лінії й рамки карток. НЕ межа поля"
+    colors={{ line: "var(--color-line)" }}
+  />
+  <ColorItem
+    title="accent"
+    subtitle="Акцент"
+    colors={{ accent: "var(--color-accent)" }}
+  />
+  <ColorItem
+    title="accent-soft"
+    subtitle="Приглушений рожевий фон великих блоків"
+    colors={{ "accent-soft": "var(--color-accent-soft)" }}
+  />
+  <ColorItem
+    title="ink"
+    subtitle="Текст"
+    colors={{ ink: "var(--color-ink)" }}
+  />
+  <ColorItem
+    title="ink-muted"
+    subtitle="Приглушений текст; межа поля й кнопки без заливки"
+    colors={{ "ink-muted": "var(--color-ink-muted)" }}
+  />
+  <ColorItem
+    title="danger"
+    subtitle="Помилка: текст і межа поля (запропоновано, на макеті не було)"
+    colors={{ danger: "var(--color-danger)" }}
+  />
+  <ColorItem
+    title="selection"
+    subtitle="Рамка виділення «як у Figma»"
+    colors={{ selection: "var(--color-selection)" }}
+  />
+</ColorPalette>
+
+## Шрифти
+
+Геологіка для заголовків, Manrope для тексту, IBM Plex Mono для міток.
+
+<Typeset
+  fontFamily="var(--font-heading)"
+  fontSizes={["var(--text-display)", "var(--text-heading)"]}
+  fontWeight={500}
+  sampleText="Чисті інтерфейси для людей"
+/>
+
+<Typeset
+  fontFamily="var(--font-sans)"
+  fontSizes={["var(--text-lead)", "var(--text-body)", "var(--text-body-sm)"]}
+  fontWeight={400}
+  sampleText="Проєктую акуратні інтерфейси на основі проблем користувачів"
+/>
+
+<Typeset
+  fontFamily="var(--font-mono)"
+  fontSizes={["var(--text-caption)"]}
+  fontWeight={500}
+  sampleText="Auto layout · Variants · CJM"
+/>
+
+Розміри: `text-caption` (12), `text-body-sm` (14), `text-body` (16), `text-lead` (18), `text-heading` (52), `text-display` (60). Висота рядка, трекінг і жирність задані парами в `@theme`.
+
+## Радіуси
+
+<div className="flex flex-wrap items-end gap-6 py-4">
+  <div className="flex flex-col items-center gap-2">
+    <div className="h-12 w-32 rounded-control bg-accent-soft" />
+    <code>rounded-control</code>
+  </div>
+  <div className="flex flex-col items-center gap-2">
+    <div className="h-24 w-32 rounded-card bg-accent-soft" />
+    <code>rounded-card</code>
+  </div>
+  <div className="flex flex-col items-center gap-2">
+    <div className="h-24 w-32 rounded-panel bg-accent-soft" />
+    <code>rounded-panel</code>
+  </div>
+</div>
+
+## Пропорції картинок
+
+<div className="flex flex-wrap items-end gap-6 py-4">
+  <div className="flex flex-col items-center gap-2">
+    <div className="aspect-cover w-48 rounded-card bg-accent-soft" />
+    <code>aspect-cover (3:2)</code>
+  </div>
+  <div className="flex flex-col items-center gap-2">
+    <div className="aspect-cover-main w-48 rounded-card bg-accent-soft" />
+    <code>aspect-cover-main (6:5)</code>
+  </div>
+  <div className="flex flex-col items-center gap-2">
+    <div className="aspect-portrait w-32 rounded-card bg-accent-soft" />
+    <code>aspect-portrait (17:20)</code>
+  </div>
+  <div className="flex flex-col items-center gap-2">
+    <div className="aspect-panel w-32 rounded-card bg-accent-soft" />
+    <code>aspect-panel (9:11)</code>
+  </div>
+</div>
+
+## Відступи
+
+Тільки 8, 12, 16, 24, 32 px, тобто числа 2, 3, 4, 6, 8 у класах.
+
+<div className="flex flex-wrap items-end gap-6 py-4">
+  <div className="flex flex-col items-center gap-2">
+    <div className="size-2 bg-accent" />
+    <code>2 · 8px</code>
+  </div>
+  <div className="flex flex-col items-center gap-2">
+    <div className="size-3 bg-accent" />
+    <code>3 · 12px</code>
+  </div>
+  <div className="flex flex-col items-center gap-2">
+    <div className="size-4 bg-accent" />
+    <code>4 · 16px</code>
+  </div>
+  <div className="flex flex-col items-center gap-2">
+    <div className="size-6 bg-accent" />
+    <code>6 · 24px</code>
+  </div>
+  <div className="flex flex-col items-center gap-2">
+    <div className="size-8 bg-accent" />
+    <code>8 · 32px</code>
+  </div>
+</div>
+
+Ширина контенту: `max-w-content` (1200). Відстань між великими секціями: `py-section` (112).

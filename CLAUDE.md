@@ -16,7 +16,14 @@
 
 ## Токени
 
-Заповнимо далі.
+Єдине джерело значень: блок `@theme` у `src/app/globals.css`. Hex, `px` і значення в квадратних дужках у компонентах заборонені. Перегляд: Storybook, сторінка «Foundations/Tokens» (`npm run storybook`).
+
+- Кольори: `canvas`, `surface`, `line`, `accent`, `accent-soft`, `ink`, `ink-muted`, `danger`, `selection`. Межа поля й кнопки без заливки: `ink-muted`, не `line`.
+- Радіуси: `rounded-control`, `rounded-card`, `rounded-panel`.
+- Текст: `text-caption`, `text-body-sm`, `text-body`, `text-lead`, `text-heading`, `text-display`. Шрифти: `font-heading` (Geologica), `font-sans` (Manrope), `font-mono` (IBM Plex Mono).
+- Пропорції: `aspect-cover`, `aspect-cover-main`, `aspect-portrait`, `aspect-panel`.
+- Відступи: тільки 8, 12, 16, 24, 32 px (числа 2, 3, 4, 6, 8). Ширина контенту `max-w-content`, відстань між секціями `py-section`.
+- Світла тема лише; темну додамо окремо.
 
 ## Компоненти
 
