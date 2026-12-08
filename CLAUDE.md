@@ -27,7 +27,7 @@
 
 ## Компоненти
 
-Заповнимо далі.
+- `Button` (`src/components/Button.tsx`): кнопка дії або посилання. Варіанти `primary` (на `accent`) і `secondary` (межа `ink-muted`), розміри `md` і `lg`. Вимкнена через `aria-disabled` з поясненням `disabledReason` (`aria-describedby`). Історія й документація: Storybook, Components/Button.
 
 ## Правила
 

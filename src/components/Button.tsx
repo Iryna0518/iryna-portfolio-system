@@ -1,0 +1,105 @@
+"use client";
+
+import Link from "next/link";
+import { useId } from "react";
+import type { ButtonHTMLAttributes, MouseEvent, ReactNode } from "react";
+
+export type ButtonVariant = "primary" | "secondary";
+export type ButtonSize = "md" | "lg";
+
+export interface ButtonProps
+  extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "className" | "disabled"> {
+  /** `primary`: на кольорі accent. `secondary`: без заливки, з межею. */
+  variant?: ButtonVariant;
+  /** `md`: звичайний. `lg`: великий, для головного заклику. */
+  size?: ButtonSize;
+  /** Вимкнена кнопка лишається в порядку табуляції (aria-disabled), але нічого не робить. */
+  disabled?: boolean;
+  /** Пояснення під вимкненою кнопкою, чому вона недоступна. Зв'язане через aria-describedby. */
+  disabledReason?: string;
+  /** Якщо задано, кнопка стає посиланням з тим самим виглядом. */
+  href?: string;
+  /** Текст кнопки. */
+  children: ReactNode;
+}
+
+const base =
+  "inline-flex items-center justify-center whitespace-nowrap rounded-control font-sans text-body font-semibold " +
+  "transition duration-200 " +
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-selection " +
+  "aria-disabled:cursor-not-allowed aria-disabled:opacity-35";
+
+const variants: Record<ButtonVariant, string> = {
+  primary: "bg-accent text-surface not-aria-disabled:hover:opacity-85",
+  secondary:
+    "border-2 border-ink-muted text-ink not-aria-disabled:hover:-translate-y-0.5",
+};
+
+const sizes: Record<ButtonSize, string> = {
+  md: "px-6 py-3",
+  lg: "px-8 py-4",
+};
+
+/**
+ * Кнопка дії або посилання. Основний елемент закликів («Дивитися роботи»,
+ * «Написати мені»). Деталі, токени й приклади дивись у документації.
+ */
+export function Button({
+  variant = "primary",
+  size = "md",
+  disabled = false,
+  disabledReason,
+  href,
+  children,
+  type = "button",
+  onClick,
+  ...rest
+}: ButtonProps) {
+  const reasonId = useId();
+  const className = `${base} ${variants[variant]} ${sizes[size]}`;
+  const showReason = disabled && Boolean(disabledReason);
+  const describedBy = showReason ? reasonId : undefined;
+
+  // Вимкнена кнопка лишається у фокусі, тому клік гасимо вручну
+  const handleClick = (event: MouseEvent<HTMLElement>) => {
+    if (disabled) {
+      event.preventDefault();
+      return;
+    }
+    onClick?.(event as MouseEvent<HTMLButtonElement>);
+  };
+
+  const control = href ? (
+    <Link
+      href={href}
+      className={className}
+      aria-disabled={disabled || undefined}
+      aria-describedby={describedBy}
+      onClick={handleClick}
+    >
+      {children}
+    </Link>
+  ) : (
+    <button
+      {...rest}
+      type={type}
+      className={className}
+      aria-disabled={disabled || undefined}
+      aria-describedby={describedBy}
+      onClick={handleClick}
+    >
+      {children}
+    </button>
+  );
+
+  if (!showReason) return control;
+
+  return (
+    <span className="inline-flex flex-col items-start gap-2">
+      {control}
+      <span id={reasonId} className="text-caption text-ink-muted">
+        {disabledReason}
+      </span>
+    </span>
+  );
+}
