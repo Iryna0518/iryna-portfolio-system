@@ -57,7 +57,7 @@ export function Hero() {
             Відкрита до роботи · віддалено або part-time
           </p>
 
-          <SelectionFrame className="px-4 py-2 transition duration-200 hover:-translate-y-0.5">
+          <SelectionFrame className="px-4 py-2 transition duration-200 hover:border-accent">
             <span className="font-heading text-lead text-accent">
               UI/UX-дизайнерка
             </span>

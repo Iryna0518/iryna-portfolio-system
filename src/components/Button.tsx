@@ -32,7 +32,7 @@ const base =
 const variants: Record<ButtonVariant, string> = {
   primary: "bg-accent text-surface not-aria-disabled:hover:opacity-85",
   secondary:
-    "border-2 border-ink-muted text-ink not-aria-disabled:hover:-translate-y-0.5",
+    "border-2 border-ink-muted text-ink not-aria-disabled:hover:border-ink",
 };
 
 const sizes: Record<ButtonSize, string> = {

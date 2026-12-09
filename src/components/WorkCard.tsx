@@ -32,7 +32,7 @@ export function WorkCard({
       className={
         "group block overflow-hidden rounded-card border border-line bg-surface " +
         "transition duration-200 " +
-        "hover:-translate-y-0.5 hover:border-ink-muted " +
+        "hover:border-ink-muted " +
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-selection"
       }
     >
