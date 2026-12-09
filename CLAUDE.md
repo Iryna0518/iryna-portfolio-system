@@ -48,3 +48,4 @@
 
 - План сайту: `docs/plan-sait-portfolio.md`
 - Фрейм першого екрана в Figma: `docs/figma.md`
+- Storybook на сайті: `/storybook` (збирається в `public/storybook` командою `npm run build`; у git не потрапляє). Локально: `npm run storybook`.
