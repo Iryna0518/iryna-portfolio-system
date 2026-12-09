@@ -29,6 +29,7 @@
 
 - `Button` (`src/components/Button.tsx`): кнопка дії або посилання. Варіанти `primary` (на `accent`) і `secondary` (межа `ink-muted`), розміри `md` і `lg`. Вимкнена через `aria-disabled` з поясненням `disabledReason` (`aria-describedby`). Історія й документація: Storybook, Components/Button.
 - `WorkCard` (`src/components/WorkCard.tsx`): клікабельна картка роботи: обкладинка (`aspect-cover`, імпорт з `src/assets`), назва, короткий опис. Стани: default, hover, focus. Історія й документація: Storybook, Components/WorkCard.
+- `Navigation` (`src/components/Navigation.tsx`): пункти меню сайту. Стани пункту: default, hover, focus, активний (`aria-current`). На вузькому екрані згортається в кнопку «Меню»; відкрите меню лягає поверх контенту й закривається Escape. Історія й документація: Storybook, Components/Navigation.
 
 ## Правила
 
