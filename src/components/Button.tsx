@@ -92,14 +92,18 @@ export function Button({
     </button>
   );
 
-  if (!showReason) return control;
+  // Обгортка залежить від наявності пояснення, а не від стану: інакше кнопка
+  // створюється заново під час вимкнення й губить фокус
+  if (!disabledReason) return control;
 
   return (
     <span className="inline-flex flex-col items-start gap-2">
       {control}
-      <span id={reasonId} className="text-caption text-ink-muted">
-        {disabledReason}
-      </span>
+      {showReason && (
+        <span id={reasonId} className="text-caption text-ink-muted">
+          {disabledReason}
+        </span>
+      )}
     </span>
   );
 }

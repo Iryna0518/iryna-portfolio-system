@@ -54,6 +54,19 @@
   --spacing-section: 7rem; /* 112 */
 }
 
+/* Темна тема: ті самі токени з іншими значеннями */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-canvas: #17101a;
+  --color-surface: #231a1f;
+  --color-line: #3a2b35;
+  --color-accent: #e08cbc;
+  --color-accent-soft: #3d2233;
+  --color-ink: #faf4f6;
+  --color-ink-muted: #b3a2aa;
+  --color-danger: #ff8a80;
+}
+
 /* Шрифти приходять змінними з fonts.ts */
 @theme inline {
   --font-heading: var(--font-geologica), sans-serif;

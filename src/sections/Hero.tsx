@@ -1,6 +1,8 @@
 import Image from "next/image";
 import { Button } from "@/components/Button";
 import ring from "@/assets/hero-ring.png";
+import { heroText } from "@/content/hero";
+import type { Locale } from "@/content/locale";
 
 /** Рамка виділення «як у Figma»: рамка кольору selection і чотири ручки по кутах. */
 function SelectionFrame({
@@ -44,7 +46,9 @@ function Cursor({ name, className = "" }: { name: string; className?: string }) 
 
 const cardLabel = "font-mono text-caption text-ink-muted";
 
-export function Hero() {
+export function Hero({ lang }: { lang: Locale }) {
+  const text = heroText[lang];
+
   return (
     <section className="px-6 pb-section pt-8">
       <div className="mx-auto grid max-w-content items-center gap-8 lg:grid-cols-2">
@@ -54,31 +58,29 @@ export function Hero() {
               aria-hidden
               className="size-2 rounded-control border border-ink bg-accent-soft"
             />
-            Відкрита до роботи · віддалено або part-time
+            {text.status}
           </p>
 
           <SelectionFrame className="px-4 py-2 transition duration-200 hover:border-accent">
             <span className="font-heading text-lead text-accent">
-              UI/UX-дизайнерка
+              {text.role}
             </span>
           </SelectionFrame>
 
           <h1 className="font-heading text-heading text-ink lg:text-display">
-            Чисті інтерфейси, що вирішують проблеми користувача
+            {text.title}
           </h1>
 
           <p className="text-lead text-ink-muted">
-            Проєктую акуратні інтерфейси на основі проблем користувачів, від
-            дослідження до клікабельного прототипу, і збираю їх у Figma з
-            компонентів та стилів.
+            {text.lead}
           </p>
 
           <div className="flex flex-wrap gap-3">
             <Button size="lg" href="#works">
-              Дивитися роботи
+              {text.works}
             </Button>
             <Button size="lg" variant="secondary" href="#contacts">
-              Написати мені
+              {text.write}
             </Button>
           </div>
         </div>
@@ -94,13 +96,13 @@ export function Hero() {
           </div>
 
           <span className="relative self-start rounded-control bg-surface px-4 py-2 text-caption font-semibold">
-            Компоненти · Токени · Прототипи
+            {text.chip}
           </span>
 
           <div className="relative flex items-start justify-between gap-4">
             <SelectionFrame>
               <Button size="lg" href="#works">
-                Купити квиток
+                {text.buy}
               </Button>
             </SelectionFrame>
             <div className="flex flex-col gap-3">
@@ -136,7 +138,7 @@ export function Hero() {
 
           <div className="relative self-start">
             <Button variant="secondary" href="#process">
-              Детальніше
+              {text.more}
             </Button>
           </div>
 
@@ -153,12 +155,12 @@ export function Hero() {
             </div>
             <div className="flex flex-col gap-3 rounded-card border border-line bg-surface p-4">
               <p className="font-mono text-caption font-medium text-accent">03</p>
-              <p className="text-lead font-semibold">Компоненти</p>
-              <p className="text-body-sm text-ink-muted">Варіанти, стани, стилі</p>
+              <p className="text-lead font-semibold">{text.stepTitle}</p>
+              <p className="text-body-sm text-ink-muted">{text.stepText}</p>
             </div>
           </div>
 
-          <Cursor name="Ірина" className="left-1/2 top-1/4" />
+          <Cursor name={text.cursor} className="left-1/2 top-1/4" />
           <Cursor name="Dev" className="bottom-1/4 right-6" />
         </div>
       </div>

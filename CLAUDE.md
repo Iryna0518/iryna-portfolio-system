@@ -23,22 +23,39 @@
 - Текст: `text-caption`, `text-body-sm`, `text-body`, `text-lead`, `text-heading`, `text-display`. Шрифти: `font-heading` (Geologica), `font-sans` (Manrope), `font-mono` (IBM Plex Mono).
 - Пропорції: `aspect-cover`, `aspect-cover-main`, `aspect-portrait`, `aspect-panel`.
 - Відступи: тільки 8, 12, 16, 24, 32 px (числа 2, 3, 4, 6, 8). Ширина контенту `max-w-content`, відстань між секціями `py-section`.
-- Світла тема лише; темну додамо окремо.
+- Темна тема: ті самі токени з іншими значеннями в `:root[data-theme="dark"]` поруч з `@theme`. Нові кольори додавай в обидва місця. Компоненти про тему не знають, `dark:` не пиши.
+
+## Мови
+
+- Українська на `/`, англійська на `/en`. Усі тексти в `src/content/*.ts` для обох мов, у компонентах тексту не пиши.
 
 ## Компоненти
 
 - `Button` (`src/components/Button.tsx`): кнопка дії або посилання. Варіанти `primary` (на `accent`) і `secondary` (межа `ink-muted`), розміри `md` і `lg`. Вимкнена через `aria-disabled` з поясненням `disabledReason` (`aria-describedby`). Історія й документація: Storybook, Components/Button.
 - `WorkCard` (`src/components/WorkCard.tsx`): клікабельна картка роботи: обкладинка (`aspect-cover`, імпорт з `src/assets`), назва, короткий опис. Стани: default, hover, focus. Історія й документація: Storybook, Components/WorkCard.
 - `Navigation` (`src/components/Navigation.tsx`): пункти меню сайту. Стани пункту: default, hover, focus, активний (`aria-current`). На вузькому екрані згортається в кнопку «Меню»; відкрите меню лягає поверх контенту й закривається Escape. Історія й документація: Storybook, Components/Navigation.
+- `TextField` (`src/components/TextField.tsx`): поле форми з міткою, однорядкове або багаторядкове (`multiline`), з `autoComplete` і власним `id`. Стани: default, focus, помилка (`error`: замість підказки, з прихованим префіксом «Помилка:»). Історія й документація: Storybook, Components/TextField.
+- `LanguageSwitch` (`src/components/LanguageSwitch.tsx`): перемикач UA / EN. Історія: Components/LanguageSwitch.
+- `ThemeToggle` (`src/components/ThemeToggle.tsx`): світла й темна тема, вибір запам'ятовується. Історія: Components/ThemeToggle.
 
 ### Секції сторінки
 
 Не компоненти дизайн-системи, у Storybook їх немає. Складені з токенів і компонентів вище.
 
-- `Header` (`src/sections/Header.tsx`): шапка з `Navigation`.
+- `Header` (`src/sections/Header.tsx`): шапка з `Navigation`, `LanguageSwitch` і `ThemeToggle`.
 - `Hero` (`src/sections/Hero.tsx`): перший екран. Бейдж статусу, мітка в рамці виділення (`selection`), заголовок, підзаголовок, дві `Button` і декоративний візуал-«канвас» (`aria-hidden`, `inert`). Рамка виділення й курсор поки локальні в цьому файлі.
-- Збирає сторінку `src/app/page.tsx`.
-- Ще немає: перемикачів мови й теми (потрібні тексти двома мовами й темна тема в токенах), решти блоків головної.
+- `Process` (`src/sections/Process.tsx`): «Як я працюю», шість конвертів-кроків. Стани: закритий, hover, focus (контур `surface`, бо на `accent` контур `selection` має замалий контраст), відкритий після натискання. Тексти в `src/content/process.ts` (чернетки).
+- `Contacts` (`src/sections/Contacts.tsx`) і `ContactForm`: блок контактів із формою заявки. Тексти в `src/content/contact.ts` (чернетки), перевірки в `src/lib/contact.ts`, серверна функція в `src/app/actions/contact.ts`. Надсилає лист (розділ «Форма заявки»).
+- Збирає сторінку `src/sections/HomePage.tsx`; її показують `src/app/(uk)/page.tsx` і `src/app/(en)/en/page.tsx` зі спільною оболонкою `src/app/RootShell.tsx`.
+- Ще немає: блоків «Вибрані роботи», «Деталі та компоненти», «Коротко про мене», «Що я шукаю».
+
+## Форма заявки
+
+- Серверна функція: `sendContact` у `src/app/actions/contact.ts`. Перевіряє поля й пастку для ботів, потім надсилає лист через Resend (текстом, `replyTo`: пошта відвідувача).
+- Отримувач і відправник задані константами там само. З `onboarding@resend.dev` листи доходять лише на адресу акаунта Resend.
+- Ключ: змінна `RESEND_API_KEY` у `.env.local` і в налаштуваннях проєкту на Vercel. У код ключ не пиши.
+- Файли `.env*` не відкриваємо й не читаємо.
+- Будь-який збій: форма лишається з введеним, над нею `failure` з `src/content/contact.ts`, причина в `console.error` (термінал і логи Vercel).
 
 ## Правила
 

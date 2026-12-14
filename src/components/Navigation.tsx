@@ -23,6 +23,10 @@ export interface NavigationProps {
   activeHref?: string;
   /** Назва навігації для скрінрідера. */
   label?: string;
+  /** Текст кнопки, що відкриває меню на вузькому екрані. */
+  menuLabel?: string;
+  /** Текст кнопки, коли меню відкрите. */
+  closeLabel?: string;
 }
 
 const itemBase =
@@ -45,6 +49,8 @@ export function Navigation({
   items = navigationItems,
   activeHref,
   label = "Основна навігація",
+  menuLabel = "Меню",
+  closeLabel = "Закрити",
 }: NavigationProps) {
   const [open, setOpen] = useState(false);
   const listId = useId();
@@ -71,7 +77,7 @@ export function Navigation({
           aria-controls={listId}
           onClick={() => setOpen((value) => !value)}
         >
-          {open ? "Закрити" : "Меню"}
+          {open ? closeLabel : menuLabel}
         </Button>
       </div>
       <ul
