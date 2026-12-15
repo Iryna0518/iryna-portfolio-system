@@ -3,15 +3,17 @@ import Link from "next/link";
 export interface LanguageSwitchProps {
   /** Поточна мова. */
   lang: "uk" | "en";
+  /** Адреса тієї самої сторінки в кожній мові. За замовчуванням: головна. */
+  paths?: { uk: string; en: string };
 }
 
 const languages = [
-  { code: "uk", short: "UA", href: "/", name: "Українська" },
-  { code: "en", short: "EN", href: "/en", name: "English" },
+  { code: "uk", short: "UA", name: "Українська" },
+  { code: "en", short: "EN", name: "English" },
 ] as const;
 
 /** Перемикач мови сайту: два посилання на українську та англійську версії. */
-export function LanguageSwitch({ lang }: LanguageSwitchProps) {
+export function LanguageSwitch({ lang, paths = { uk: "/", en: "/en" } }: LanguageSwitchProps) {
   return (
     <ul
       aria-label={lang === "uk" ? "Мова" : "Language"}
@@ -20,7 +22,7 @@ export function LanguageSwitch({ lang }: LanguageSwitchProps) {
       {languages.map((item) => (
         <li key={item.code} className="flex">
           <Link
-            href={item.href}
+            href={paths[item.code]}
             hrefLang={item.code}
             lang={item.code}
             title={item.name}

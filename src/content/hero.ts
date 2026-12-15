@@ -12,7 +12,7 @@ const uk = {
   more: "Детальніше",
   stepTitle: "Компоненти",
   stepText: "Варіанти, стани, стилі",
-  cursor: "Ірина",
+  cursor: "Дизайнерка",
 };
 
 const en: typeof uk = {
@@ -27,7 +27,7 @@ const en: typeof uk = {
   more: "Learn more",
   stepTitle: "Components",
   stepText: "Variants, states, styles",
-  cursor: "Iryna",
+  cursor: "Designer",
 };
 
 export const heroText: Record<Locale, typeof uk> = { uk, en };

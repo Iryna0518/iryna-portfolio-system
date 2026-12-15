@@ -12,7 +12,7 @@ const uk = {
   pending: "Надсилаю…",
   pendingReason: "Зачекайте, форма надсилається.",
   success: "Дякую! Заявку отримано.",
-  failure: "Заявка не надіслалась. Спробуйте ще раз або напишіть мені на iryna.shtentsova@gmail.com.",
+  failure: "Заявка не надіслалась. Спробуйте ще раз або напишіть мені на iryna.shapochka.5@gmail.com.",
   summaryTitle: "Перевірте форму",
   errors: {
     nameEmpty: "Вкажіть ім'я.",
@@ -34,7 +34,7 @@ const en: typeof uk = {
   pending: "Sending…",
   pendingReason: "Please wait, the form is being sent.",
   success: "Thank you! Your message has been received.",
-  failure: "Your message was not sent. Try again or email me at iryna.shtentsova@gmail.com.",
+  failure: "Your message was not sent. Try again or email me at iryna.shapochka.5@gmail.com.",
   summaryTitle: "Check the form",
   errors: {
     nameEmpty: "Enter your name.",
@@ -53,3 +53,12 @@ export const contactChannels = [
   { label: "LinkedIn", href: "" },
   { label: "Behance", href: "" },
 ];
+
+/** Пошта для зв'язку. Показується у футері. */
+export const contactEmail = "iryna.shapochka.5@gmail.com";
+
+/** Тексти футера з контактами. */
+export const footerText: Record<Locale, { title: string }> = {
+  uk: { title: "Контакти" },
+  en: { title: "Contact" },
+};

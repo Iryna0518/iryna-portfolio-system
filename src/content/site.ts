@@ -1,5 +1,25 @@
 import type { Locale } from "./locale";
 
+export type NavKey = "works" | "process" | "about" | "contacts";
+
+/** Адреси сторінок для кожної мови. */
+export const paths = {
+  home: { uk: "/", en: "/en" },
+  about: { uk: "/about", en: "/en/about" },
+} as const;
+
+/** Пункти меню з адресами: «Про мене» веде на сторінку, решта на блоки головної. */
+export function navItems(lang: Locale) {
+  const home = paths.home[lang];
+  const hrefs: Record<NavKey, string> = {
+    works: `${home}#works`,
+    process: `${home}#process`,
+    about: paths.about[lang],
+    contacts: `${home}#contacts`,
+  };
+  return siteText[lang].nav.map((item) => ({ label: item.label, href: hrefs[item.key] }));
+}
+
 /** Тексти сторінки, шапки та перемикачів. Англійські варто вичитати. */
 export const siteText: Record<
   Locale,
@@ -10,35 +30,35 @@ export const siteText: Record<
     menu: string;
     close: string;
     themeLabel: string;
-    nav: { label: string; href: string }[];
+    nav: { label: string; key: NavKey }[];
   }
 > = {
   uk: {
-    title: "Ірина ШТ — UI/UX-дизайнерка",
-    description: "Портфоліо UI/UX-дизайнерки Ірини ШТ",
+    title: "UI/UX-дизайнерка — портфоліо",
+    description: "Портфоліо UI/UX-дизайнерки",
     navLabel: "Основна навігація",
     menu: "Меню",
     close: "Закрити",
     themeLabel: "Темна тема",
     nav: [
-      { label: "Роботи", href: "#works" },
-      { label: "Процес", href: "#process" },
-      { label: "Про мене", href: "#about" },
-      { label: "Контакти", href: "#contacts" },
+      { label: "Роботи", key: "works" },
+      { label: "Процес", key: "process" },
+      { label: "Про мене", key: "about" },
+      { label: "Контакти", key: "contacts" },
     ],
   },
   en: {
-    title: "Iryna SHT — UI/UX designer",
-    description: "Portfolio of Iryna SHT, UI/UX designer",
+    title: "UI/UX designer — portfolio",
+    description: "Portfolio of a UI/UX designer",
     navLabel: "Main navigation",
     menu: "Menu",
     close: "Close",
     themeLabel: "Dark theme",
     nav: [
-      { label: "Work", href: "#works" },
-      { label: "Process", href: "#process" },
-      { label: "About", href: "#about" },
-      { label: "Contact", href: "#contacts" },
+      { label: "Work", key: "works" },
+      { label: "Process", key: "process" },
+      { label: "About", key: "about" },
+      { label: "Contact", key: "contacts" },
     ],
   },
 };
