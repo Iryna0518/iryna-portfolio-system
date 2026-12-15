@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 import type { Locale } from "@/content/locale";
+import { Footer } from "@/sections/Footer";
+import { Header } from "@/sections/Header";
 import { fontVariables } from "./fonts";
 import "./globals.css";
 
@@ -12,7 +14,11 @@ export function RootShell({ lang, children }: { lang: Locale; children: ReactNod
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body>{children}</body>
+      <body>
+        <Header lang={lang} />
+        {children}
+        <Footer lang={lang} />
+      </body>
     </html>
   );
 }

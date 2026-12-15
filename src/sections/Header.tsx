@@ -1,11 +1,16 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import { LanguageSwitch } from "@/components/LanguageSwitch";
 import { Navigation } from "@/components/Navigation";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import type { Locale } from "@/content/locale";
 import { navItems, paths, siteText } from "@/content/site";
 
-export function Header({ lang, page = "home" }: { lang: Locale; page?: "home" | "about" }) {
+/** Шапка стоїть у спільній оболонці, тому сторінку визначає за адресою. */
+export function Header({ lang }: { lang: Locale }) {
   const text = siteText[lang];
+  const page = usePathname() === paths.about[lang] ? "about" : "home";
 
   return (
     <header className="px-6 py-6">
