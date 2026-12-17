@@ -4,7 +4,7 @@ import type { Locale } from "./locale";
 const uk = {
   metaTitle: "Про мене — UI/UX-дизайнерка",
   title: "Про мене",
-  lead: "Я UI/UX-дизайнерка. Проєктую акуратні інтерфейси на основі проблем користувачів, від дослідження до клікабельного прототипу, і збираю їх у Figma з компонентів та стилів, щоб їх було зручно передавати в розробку.",
+  lead: "Мене звати Ірина Штенцова. Я UI/UX-дизайнерка. Проєктую акуратні інтерфейси на основі проблем користувачів, від дослідження до клікабельного прототипу, і збираю їх у Figma з компонентів та стилів, щоб їх було зручно передавати в розробку.",
   certificates: {
     title: "Навчання",
     text: "Сертифікати з UI/UX-дизайну:",
@@ -13,6 +13,11 @@ const uk = {
   tools: {
     title: "Інструменти",
     text: "Основний інструмент — Figma.",
+  },
+  process: {
+    title: "Як я працюю",
+    text: "Починаю з проблеми користувача: дивлюся конкурентів, складаю персони й CJM. Далі вайрфрейми, UI та клікабельний прототип.",
+    link: "Усі шість кроків на головній",
   },
   seeking: {
     title: "Що я шукаю",
@@ -24,7 +29,7 @@ const uk = {
 const en: typeof uk = {
   metaTitle: "About — UI/UX designer",
   title: "About me",
-  lead: "I’m a UI/UX designer. I design clean interfaces around user problems, from research to a clickable prototype, and organize them in Figma with components and styles, so they’re easy to hand off to developers.",
+  lead: "My name is Iryna Shtentsova. I’m a UI/UX designer. I design clean interfaces around user problems, from research to a clickable prototype, and organize them in Figma with components and styles, so they’re easy to hand off to developers.",
   certificates: {
     title: "Education",
     text: "UI/UX design certificates:",
@@ -33,6 +38,11 @@ const en: typeof uk = {
   tools: {
     title: "Tools",
     text: "My main tool is Figma.",
+  },
+  process: {
+    title: "How I work",
+    text: "I start with the user’s problem: I study competitors and build personas and a CJM. Then come wireframes, UI and a clickable prototype.",
+    link: "All six steps on the home page",
   },
   seeking: {
     title: "What I’m looking for",

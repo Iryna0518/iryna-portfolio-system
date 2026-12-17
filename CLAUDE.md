@@ -46,7 +46,7 @@
 - `Hero` (`src/sections/Hero.tsx`): перший екран. Бейдж статусу, мітка в рамці виділення (`selection`), заголовок, підзаголовок, дві `Button` і декоративний візуал-«канвас» (`aria-hidden`, `inert`). Рамка виділення й курсор поки локальні в цьому файлі.
 - `Process` (`src/sections/Process.tsx`): «Як я працюю», шість конвертів-кроків. Стани: закритий, hover, focus (контур `surface`, бо на `accent` контур `selection` має замалий контраст), відкритий після натискання. Тексти в `src/content/process.ts` (чернетки).
 - `Contacts` (`src/sections/Contacts.tsx`) і `ContactForm`: блок контактів із формою заявки. Тексти в `src/content/contact.ts` (чернетки), перевірки в `src/lib/contact.ts`, серверна функція в `src/app/actions/contact.ts`. Надсилає лист (розділ «Форма заявки»).
-- Сторінка «Про мене» (`src/sections/AboutPage.tsx`, адреси `/about` і `/en/about`): `AboutIntro`, `Certificates`, `Tools`, `Process`, `Seeking`. Тексти в `src/content/about.ts`.
+- Сторінка «Про мене» (`src/sections/AboutPage.tsx`, адреси `/about` і `/en/about`): `AboutIntro`, `Certificates`, `Tools`, `HowIWork`, `Seeking`. Тексти в `src/content/about.ts`, опис: `docs/about.md`.
 - Сторінка «Контакти» (`src/sections/ContactPage.tsx`, адреси `/contact` і `/en/contact`): `ContactLinks`, `ContactRequest` з тим самим `ContactForm`. Опис: `docs/contact.md`.
 - Збирає сторінку `src/sections/HomePage.tsx`; її показують `src/app/(uk)/page.tsx` і `src/app/(en)/en/page.tsx` зі спільною оболонкою `src/app/RootShell.tsx`.
 - Ще немає: блоків «Вибрані роботи», «Деталі та компоненти», «Коротко про мене», «Що я шукаю».
@@ -75,6 +75,7 @@
 
 - План сайту: `docs/plan-sait-portfolio.md`
 - Фрейм першого екрана в Figma: `docs/figma.md`
+- Сторінка «Про мене»: `docs/about.md`
 - Сторінка «Контакти»: `docs/contact.md`
 - Спільне для всіх сторінок (шапка, футер): `docs/layout.md`
 - Storybook на сайті: `/storybook` (збирається в `public/storybook` командою `npm run build`; у git не потрапляє). Локально: `npm run storybook`.

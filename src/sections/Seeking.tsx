@@ -8,7 +8,7 @@ export function Seeking({ lang }: { lang: Locale }) {
   const text = aboutText[lang];
 
   return (
-    <section aria-labelledby="seeking-title" className="px-6 py-section">
+    <section id="about-cta" aria-labelledby="seeking-title" className="px-6 py-section">
       <div className="mx-auto flex max-w-content flex-col items-start gap-6">
         <h2 id="seeking-title" className="font-heading text-heading text-ink">
           {text.seeking.title}

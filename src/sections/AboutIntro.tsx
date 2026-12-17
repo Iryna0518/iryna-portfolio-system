@@ -6,7 +6,7 @@ export function AboutIntro({ lang }: { lang: Locale }) {
   const text = aboutText[lang];
 
   return (
-    <section aria-labelledby="about-title" className="px-6 pt-section">
+    <section id="about-intro" aria-labelledby="about-title" className="px-6 pt-section">
       <div className="mx-auto flex max-w-content flex-col items-start gap-6">
         <h1 id="about-title" className="font-heading text-heading text-ink lg:text-display">
           {text.title}

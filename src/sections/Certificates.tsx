@@ -6,7 +6,7 @@ export function Certificates({ lang }: { lang: Locale }) {
   const text = aboutText[lang].certificates;
 
   return (
-    <section aria-labelledby="certificates-title" className="px-6 pt-section">
+    <section id="about-education" aria-labelledby="certificates-title" className="px-6 pt-section">
       <div className="mx-auto flex max-w-content flex-col gap-6">
         <h2 id="certificates-title" className="font-heading text-heading text-ink">
           {text.title}
