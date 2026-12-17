@@ -3,7 +3,6 @@ import { Button } from "@/components/Button";
 import ring from "@/assets/hero-ring.png";
 import { heroText } from "@/content/hero";
 import type { Locale } from "@/content/locale";
-import { paths } from "@/content/site";
 
 /** Рамка виділення «як у Figma»: рамка кольору selection і чотири ручки по кутах. */
 function SelectionFrame({
@@ -51,7 +50,7 @@ export function Hero({ lang }: { lang: Locale }) {
   const text = heroText[lang];
 
   return (
-    <section className="px-6 pb-section pt-8">
+    <section id="hero" className="px-6 pb-section pt-8">
       <div className="mx-auto grid max-w-content items-center gap-8 lg:grid-cols-2">
         <div className="flex flex-col items-start gap-6">
           <p className="inline-flex items-center gap-2 rounded-control border border-line bg-surface px-4 py-2 text-body-sm font-medium">
@@ -77,10 +76,7 @@ export function Hero({ lang }: { lang: Locale }) {
           </p>
 
           <div className="flex flex-wrap gap-3">
-            <Button size="lg" href="#works">
-              {text.works}
-            </Button>
-            <Button size="lg" variant="secondary" href={paths.contact[lang]}>
+            <Button size="lg" href="#contact">
               {text.write}
             </Button>
           </div>
@@ -102,7 +98,7 @@ export function Hero({ lang }: { lang: Locale }) {
 
           <div className="relative flex items-start justify-between gap-4">
             <SelectionFrame>
-              <Button size="lg" href="#works">
+              <Button size="lg" href="#process">
                 {text.buy}
               </Button>
             </SelectionFrame>
