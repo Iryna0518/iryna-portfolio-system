@@ -17,7 +17,7 @@ export interface ButtonProps
   disabled?: boolean;
   /** Пояснення під вимкненою кнопкою, чому вона недоступна. Зв'язане через aria-describedby. */
   disabledReason?: string;
-  /** Якщо задано, кнопка стає посиланням з тим самим виглядом. */
+  /** Якщо задано, кнопка стає посиланням з тим самим виглядом. Адреса файлу (`/x.pdf`) дає звичайне посилання. */
   href?: string;
   /** Текст кнопки. */
   children: ReactNode;
@@ -69,8 +69,11 @@ export function Button({
     onClick?.(event as MouseEvent<HTMLButtonElement>);
   };
 
+  // Файл (наприклад PDF) це не сторінка: звичайне посилання, без попереднього завантаження Next.js
+  const Anchor = href && /\.[a-z0-9]+$/i.test(href) ? "a" : Link;
+
   const control = href ? (
-    <Link
+    <Anchor
       href={href}
       className={className}
       aria-disabled={disabled || undefined}
@@ -78,7 +81,7 @@ export function Button({
       onClick={handleClick}
     >
       {children}
-    </Link>
+    </Anchor>
   ) : (
     <button
       {...rest}
