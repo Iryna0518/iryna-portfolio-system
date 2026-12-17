@@ -1,6 +1,6 @@
 import type { Locale } from "./locale";
 
-export type NavKey = "works" | "process" | "about" | "contacts";
+export type NavKey = "home" | "process" | "about" | "contacts";
 
 /** Адреси сторінок для кожної мови. */
 export const paths = {
@@ -13,7 +13,7 @@ export const paths = {
 export function navItems(lang: Locale) {
   const home = paths.home[lang];
   const hrefs: Record<NavKey, string> = {
-    works: `${home}#works`,
+    home,
     process: `${home}#process`,
     about: paths.about[lang],
     contacts: paths.contact[lang],
@@ -42,7 +42,7 @@ export const siteText: Record<
     close: "Закрити",
     themeLabel: "Темна тема",
     nav: [
-      { label: "Роботи", key: "works" },
+      { label: "Головна", key: "home" },
       { label: "Процес", key: "process" },
       { label: "Про мене", key: "about" },
       { label: "Контакти", key: "contacts" },
@@ -56,7 +56,7 @@ export const siteText: Record<
     close: "Close",
     themeLabel: "Dark theme",
     nav: [
-      { label: "Work", key: "works" },
+      { label: "Home", key: "home" },
       { label: "Process", key: "process" },
       { label: "About", key: "about" },
       { label: "Contact", key: "contacts" },

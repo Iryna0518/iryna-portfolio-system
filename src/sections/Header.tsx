@@ -24,7 +24,7 @@ export function Header() {
     <header id="nav" className="px-6 py-6">
       <div className="mx-auto flex max-w-content items-center justify-between gap-4">
         <div className="flex-1">
-          <Navigation items={navItems(lang)} activeHref={page === "home" ? undefined : paths[page][lang]} label={text.navLabel} menuLabel={text.menu} closeLabel={text.close} />
+          <Navigation items={navItems(lang)} activeHref={pathname} label={text.navLabel} menuLabel={text.menu} closeLabel={text.close} />
         </div>
         <div className="flex items-center gap-3">
           <LanguageSwitch lang={lang} paths={paths[page]} />

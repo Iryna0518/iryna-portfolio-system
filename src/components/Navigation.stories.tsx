@@ -24,7 +24,7 @@ const meta = {
     docs: {
       description: {
         component: `
-**Що це.** Навігація сайту: пункти меню (Роботи, Процес, Про мене, Контакти). На широкому екрані це горизонтальний ряд, на вузькому меню згортається в кнопку «Меню».
+**Що це.** Навігація сайту: пункти меню (Головна, Процес, Про мене, Контакти). Від 1024 px це горизонтальний ряд, на вужчих екранах меню згортається в кнопку «Меню», а пункти відкритого меню не нижчі за 44 px.
 
 **Параметри.**
 - \`items\`: пункти меню, масив із \`label\` і \`href\`. За замовчуванням чотири пункти сайту.
@@ -35,7 +35,7 @@ const meta = {
 - Default: текст \`ink\`, без підкреслення.
 - Hover: текст стає \`accent\`.
 - Focus: чіткий контур \`selection\` з відступом (контраст 3,42:1 на \`canvas\`, потрібно не менше 3:1). Видно, коли йдеш клавішею Tab.
-- Активний: текст \`accent\` і підкреслення \`accent\`, а для скрінрідера \`aria-current\`.
+- Активний: текст \`accent\` і підкреслення \`accent\`, а для скрінрідера \`aria-current="page"\`.
 - Вузький екран: кнопка «Меню» (другорядна \`Button\`) з \`aria-expanded\`. Відкрите меню показується поверх контенту (контент не зсувається), закривається клавішею Escape, повторним натисканням кнопки або вибором пункту. Після Escape фокус повертається на кнопку.
 
 **Токени.** Кольори \`ink\`, \`accent\`, \`selection\`, \`line\`, \`surface\`; радіус \`rounded-card\` (панель на вузькому екрані); шрифт \`font-sans\`, розмір \`text-body\`; відступи 8, 16 і 32 з системи (числа 2, 4, 8).
@@ -48,7 +48,7 @@ const meta = {
 \`\`\`tsx
 import { Navigation } from "@/components/Navigation";
 
-<Navigation activeHref="#works" />
+<Navigation activeHref="/about" />
 \`\`\`
 
 Вузький екран перевіряй через Viewport у тулбарі Storybook.
@@ -59,13 +59,13 @@ import { Navigation } from "@/components/Navigation";
   argTypes: {
     activeHref: {
       control: "select",
-      options: ["", "#works", "#process", "#about", "#contacts"],
+      options: ["", "/", "/#process", "/about", "/contact"],
     },
     items: { control: false },
     label: { control: "text" },
   },
   args: {
-    activeHref: "#works",
+    activeHref: "/",
   },
 } satisfies Meta<typeof Navigation>;
 

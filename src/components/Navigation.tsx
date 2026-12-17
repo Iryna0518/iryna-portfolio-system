@@ -10,14 +10,14 @@ export interface NavigationItem {
 }
 
 export const navigationItems: NavigationItem[] = [
-  { label: "Роботи", href: "#works" },
-  { label: "Процес", href: "#process" },
-  { label: "Про мене", href: "#about" },
-  { label: "Контакти", href: "#contacts" },
+  { label: "Головна", href: "/" },
+  { label: "Процес", href: "/#process" },
+  { label: "Про мене", href: "/about" },
+  { label: "Контакти", href: "/contact" },
 ];
 
 export interface NavigationProps {
-  /** Пункти меню. За замовчуванням: Роботи, Процес, Про мене, Контакти. */
+  /** Пункти меню. За замовчуванням: Головна, Процес, Про мене, Контакти. */
   items?: NavigationItem[];
   /** `href` активного пункту. Порожній або відсутній: активного немає. */
   activeHref?: string;
@@ -30,16 +30,16 @@ export interface NavigationProps {
 }
 
 const itemBase =
-  "block border-b-2 py-2 font-sans text-body font-medium transition duration-200 " +
+  "block border-b-2 py-2 max-lg:py-3 font-sans text-body font-medium transition duration-200 " +
   "hover:text-accent " +
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-selection";
 
 const listBase = "flex flex-row gap-8";
-const listNarrowClosed = "max-md:hidden";
+const listNarrowClosed = "max-lg:hidden";
 const listNarrowOpen =
-  "max-md:absolute max-md:inset-x-0 max-md:top-full max-md:z-10 max-md:mt-2 " +
-  "max-md:flex-col max-md:gap-2 max-md:rounded-card max-md:border max-md:border-line " +
-  "max-md:bg-surface max-md:p-4";
+  "max-lg:absolute max-lg:inset-x-0 max-lg:top-full max-lg:z-10 max-lg:mt-2 " +
+  "max-lg:flex-col max-lg:gap-2 max-lg:rounded-card max-lg:border max-lg:border-line " +
+  "max-lg:bg-surface max-lg:p-4";
 
 /**
  * Навігація сайту: пункти меню. На широкому екрані горизонтальний ряд,
@@ -70,7 +70,7 @@ export function Navigation({
 
   return (
     <nav ref={rootRef} aria-label={label} className="relative">
-      <div className="md:hidden">
+      <div className="lg:hidden">
         <Button
           variant="secondary"
           aria-expanded={open}
@@ -90,7 +90,7 @@ export function Navigation({
             <li key={item.href}>
               <Link
                 href={item.href}
-                aria-current={active ? "true" : undefined}
+                aria-current={active ? "page" : undefined}
                 onClick={() => setOpen(false)}
                 className={`${itemBase} ${
                   active
