@@ -46,6 +46,7 @@
 - `Hero` (`src/sections/Hero.tsx`): перший екран. Бейдж статусу, мітка в рамці виділення (`selection`), заголовок, підзаголовок, дві `Button` і декоративний візуал-«канвас» (`aria-hidden`, `inert`). Рамка виділення й курсор поки локальні в цьому файлі.
 - `Process` (`src/sections/Process.tsx`): «Як я працюю», шість конвертів-кроків. Стани: закритий, hover, focus (контур `surface`, бо на `accent` контур `selection` має замалий контраст), відкритий після натискання. Тексти в `src/content/process.ts` (чернетки).
 - `Contacts` (`src/sections/Contacts.tsx`) і `ContactForm`: блок контактів із формою заявки. Тексти в `src/content/contact.ts` (чернетки), перевірки в `src/lib/contact.ts`, серверна функція в `src/app/actions/contact.ts`. Надсилає лист (розділ «Форма заявки»).
+- Сторінка «Про мене» (`src/sections/AboutPage.tsx`, адреси `/about` і `/en/about`): `AboutIntro`, `Certificates`, `Tools`, `Process`, `Seeking`. Тексти в `src/content/about.ts`.
 - Збирає сторінку `src/sections/HomePage.tsx`; її показують `src/app/(uk)/page.tsx` і `src/app/(en)/en/page.tsx` зі спільною оболонкою `src/app/RootShell.tsx`.
 - Ще немає: блоків «Вибрані роботи», «Деталі та компоненти», «Коротко про мене», «Що я шукаю».
 

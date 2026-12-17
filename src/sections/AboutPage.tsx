@@ -1,11 +1,16 @@
 import type { Locale } from "@/content/locale";
-import { About, Seeking } from "./About";
+import { AboutIntro } from "./AboutIntro";
+import { Certificates } from "./Certificates";
 import { Process } from "./Process";
+import { Seeking } from "./Seeking";
+import { Tools } from "./Tools";
 
 export function AboutPage({ lang }: { lang: Locale }) {
   return (
     <main>
-      <About lang={lang} />
+      <AboutIntro lang={lang} />
+      <Certificates lang={lang} />
+      <Tools lang={lang} />
       <div className="pt-section">
         <Process lang={lang} />
       </div>
