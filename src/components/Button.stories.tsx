@@ -35,8 +35,8 @@ const meta = {
 \`\`\`tsx
 import { Button } from "@/components/Button";
 
-<Button size="lg" href="#works">Дивитися роботи</Button>
-<Button variant="secondary" size="lg" href="#contacts">Написати мені</Button>
+<Button size="lg" href="/about">Більше про мене</Button>
+<Button variant="secondary" size="lg" href="/contact">Написати мені</Button>
 <Button disabled disabledReason="Заповніть форму, щоб продовжити">Надіслати</Button>
 \`\`\`
 `,

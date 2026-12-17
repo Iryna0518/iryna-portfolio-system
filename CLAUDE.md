@@ -49,7 +49,8 @@
 - Сторінка «Про мене» (`src/sections/AboutPage.tsx`, адреси `/about` і `/en/about`): `AboutIntro`, `Certificates`, `Tools`, `HowIWork`, `Seeking`. Тексти в `src/content/about.ts`, опис: `docs/about.md`.
 - Сторінка «Контакти» (`src/sections/ContactPage.tsx`, адреси `/contact` і `/en/contact`): `ContactLinks`, `ContactRequest` з тим самим `ContactForm`. Опис: `docs/contact.md`.
 - Збирає сторінку `src/sections/HomePage.tsx`; її показують `src/app/(uk)/page.tsx` і `src/app/(en)/en/page.tsx` зі спільною оболонкою `src/app/RootShell.tsx`.
-- Ще немає: блоків «Вибрані роботи», «Деталі та компоненти», «Коротко про мене», «Що я шукаю».
+- `HomeAbout` (`src/sections/HomeAbout.tsx`): коротко про мене на головній.
+- Ще немає: блоків «Вибрані роботи», «Деталі та компоненти», «Що я шукаю».
 
 ## Форма заявки
 
