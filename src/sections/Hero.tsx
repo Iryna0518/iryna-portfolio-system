@@ -3,6 +3,7 @@ import { Button } from "@/components/Button";
 import ring from "@/assets/hero-ring.png";
 import { heroText } from "@/content/hero";
 import type { Locale } from "@/content/locale";
+import { paths } from "@/content/site";
 
 /** Рамка виділення «як у Figma»: рамка кольору selection і чотири ручки по кутах. */
 function SelectionFrame({
@@ -79,7 +80,7 @@ export function Hero({ lang }: { lang: Locale }) {
             <Button size="lg" href="#works">
               {text.works}
             </Button>
-            <Button size="lg" variant="secondary" href="#contacts">
+            <Button size="lg" variant="secondary" href={paths.contact[lang]}>
               {text.write}
             </Button>
           </div>

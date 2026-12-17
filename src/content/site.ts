@@ -6,16 +6,17 @@ export type NavKey = "works" | "process" | "about" | "contacts";
 export const paths = {
   home: { uk: "/", en: "/en" },
   about: { uk: "/about", en: "/en/about" },
+  contact: { uk: "/contact", en: "/en/contact" },
 } as const;
 
-/** Пункти меню з адресами: «Про мене» веде на сторінку, решта на блоки головної. */
+/** Пункти меню з адресами: «Про мене» й «Контакти» ведуть на сторінки, решта на блоки головної. */
 export function navItems(lang: Locale) {
   const home = paths.home[lang];
   const hrefs: Record<NavKey, string> = {
     works: `${home}#works`,
     process: `${home}#process`,
     about: paths.about[lang],
-    contacts: `${home}#contacts`,
+    contacts: paths.contact[lang],
   };
   return siteText[lang].nav.map((item) => ({ label: item.label, href: hrefs[item.key] }));
 }

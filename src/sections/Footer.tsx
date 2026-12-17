@@ -1,6 +1,8 @@
 import { Button } from "@/components/Button";
 import { contactChannels, contactEmail, footerText } from "@/content/contact";
 import type { Locale } from "@/content/locale";
+import { paths } from "@/content/site";
+import Link from "next/link";
 
 /** Футер з контактами: на кожній сторінці. Канали без посилання не показуємо. */
 export function Footer({ lang }: { lang: Locale }) {
@@ -11,7 +13,12 @@ export function Footer({ lang }: { lang: Locale }) {
     <footer aria-labelledby="footer-title" className="px-6 py-8">
       <div className="mx-auto flex max-w-content flex-wrap items-center justify-between gap-6 border-t border-line pt-8">
         <h2 id="footer-title" className="font-heading text-lead text-ink">
-          {text.title}
+          <Link
+            href={paths.contact[lang]}
+            className="rounded-control hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-selection"
+          >
+            {text.title}
+          </Link>
         </h2>
         <ul className="flex flex-wrap items-center gap-3">
           {channels.map((channel) => (

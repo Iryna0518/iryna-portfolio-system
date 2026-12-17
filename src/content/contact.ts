@@ -47,11 +47,12 @@ const en: typeof uk = {
 
 export const contactText: Record<Locale, typeof uk> = { uk, en };
 
-/** Канали зв'язку. Показуються лише ті, де вже є посилання. */
+/** Канали зв'язку. Показуються лише ті, де вже є посилання.
+ *  LinkedIn і Behance поки заглушки (головні сторінки сервісів): заміни на свої профілі. */
 export const contactChannels = [
   { label: "Telegram", href: "" },
-  { label: "LinkedIn", href: "" },
-  { label: "Behance", href: "" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/" },
+  { label: "Behance", href: "https://www.behance.net/" },
 ];
 
 /** Пошта для зв'язку. Показується у футері. */
@@ -61,4 +62,28 @@ export const contactEmail = "iryna.shapochka.5@gmail.com";
 export const footerText: Record<Locale, { title: string }> = {
   uk: { title: "Контакти" },
   en: { title: "Contact" },
+};
+
+/** PDF з портфоліо в public/. Поки заглушка: заміни файл на справжній. */
+export const portfolioPdf = "/portfolio.pdf";
+
+/** Тексти сторінки «Контакти». */
+export const contactPageText: Record<
+  Locale,
+  { metaTitle: string; title: string; copy: string; copied: string; pdf: string }
+> = {
+  uk: {
+    metaTitle: "Контакти — UI/UX-дизайнерка",
+    title: "Контакти",
+    copy: "Скопіювати пошту",
+    copied: "Скопійовано",
+    pdf: "Портфоліо (PDF)",
+  },
+  en: {
+    metaTitle: "Contact — UI/UX designer",
+    title: "Contact",
+    copy: "Copy email",
+    copied: "Copied",
+    pdf: "Portfolio (PDF)",
+  },
 };

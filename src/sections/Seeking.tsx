@@ -14,7 +14,7 @@ export function Seeking({ lang }: { lang: Locale }) {
           {text.seeking.title}
         </h2>
         <p className="text-lead text-ink-muted">{text.seeking.text}</p>
-        <Button size="lg" href={`${paths.home[lang]}#contacts`}>
+        <Button size="lg" href={paths.contact[lang]}>
           {text.write}
         </Button>
       </div>
