@@ -70,11 +70,12 @@ export const portfolioPdf = "/portfolio.pdf";
 /** Тексти сторінки «Контакти». */
 export const contactPageText: Record<
   Locale,
-  { metaTitle: string; title: string; copy: string; copied: string; pdf: string }
+  { metaTitle: string; title: string; reply: string; copy: string; copied: string; pdf: string }
 > = {
   uk: {
     metaTitle: "Контакти — UI/UX-дизайнерка",
     title: "Контакти",
+    reply: "Відповідаю протягом 1–2 робочих днів.",
     copy: "Скопіювати пошту",
     copied: "Скопійовано",
     pdf: "Портфоліо (PDF)",
@@ -82,6 +83,7 @@ export const contactPageText: Record<
   en: {
     metaTitle: "Contact — UI/UX designer",
     title: "Contact",
+    reply: "I reply within 1–2 working days.",
     copy: "Copy email",
     copied: "Copied",
     pdf: "Portfolio (PDF)",

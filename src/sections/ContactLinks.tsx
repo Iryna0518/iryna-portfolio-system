@@ -23,7 +23,7 @@ export function ContactLinks({ lang }: { lang: Locale }) {
   };
 
   return (
-    <section aria-labelledby="contact-title" className="px-6 pt-section">
+    <section id="contact-links" aria-labelledby="contact-title" className="px-6 pt-section">
       <div className="mx-auto grid max-w-content items-center gap-8 lg:grid-cols-2">
         <div className="flex flex-col items-start gap-6">
           <p className="rounded-control border border-line bg-surface px-4 py-2 text-body-sm text-ink">
@@ -33,6 +33,7 @@ export function ContactLinks({ lang }: { lang: Locale }) {
             {text.title}
           </h1>
           <p className="text-lead text-ink-muted">{contactText[lang].lead}</p>
+          <p className="text-body text-ink">{text.reply}</p>
           <Button href={portfolioPdf} size="lg">
             {text.pdf}
           </Button>
