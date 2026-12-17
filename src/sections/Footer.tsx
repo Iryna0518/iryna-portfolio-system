@@ -1,16 +1,20 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import { Button } from "@/components/Button";
 import { contactChannels, contactEmail, footerText } from "@/content/contact";
-import type { Locale } from "@/content/locale";
+import { localeFromPath } from "@/content/locale";
 import { paths } from "@/content/site";
 import Link from "next/link";
 
 /** Футер з контактами: на кожній сторінці. Канали без посилання не показуємо. */
-export function Footer({ lang }: { lang: Locale }) {
+export function Footer() {
+  const lang = localeFromPath(usePathname());
   const text = footerText[lang];
   const channels = contactChannels.filter((channel) => channel.href);
 
   return (
-    <footer aria-labelledby="footer-title" className="px-6 py-8">
+    <footer id="footer" aria-labelledby="footer-title" className="px-6 py-8">
       <div className="mx-auto flex max-w-content flex-wrap items-center justify-between gap-6 border-t border-line pt-8">
         <h2 id="footer-title" className="font-heading text-lead text-ink">
           <Link

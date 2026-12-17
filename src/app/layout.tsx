@@ -1,0 +1,30 @@
+import type { Metadata } from "next";
+import { siteText } from "@/content/site";
+import { Footer } from "@/sections/Footer";
+import { Header } from "@/sections/Header";
+import { fontVariables } from "./fonts";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  title: siteText.uk.title,
+  description: siteText.uk.description,
+};
+
+// До першого показу: тема (збережена або з пристрою) і мова документа за адресою
+const initScript = `(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";var d=document.documentElement;d.setAttribute("data-theme",t);d.lang=/^\\/en(\\/|$)/.test(location.pathname)?"en":"uk"})()`;
+
+/** Єдиний layout сайту: шапка й футер підключені лише тут. */
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="uk" className={fontVariables} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: initScript }} />
+      </head>
+      <body>
+        <Header />
+        {children}
+        <Footer />
+      </body>
+    </html>
+  );
+}
