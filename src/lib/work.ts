@@ -19,6 +19,17 @@ export async function getCase(slug: string) {
   return reader.collections.work.read(slug);
 }
 
+/** Опубліковані кейси для карток, за полем «Order». */
+export async function getCaseCards() {
+  "use cache";
+  const slugs = await getCaseSlugs();
+  const all = await reader.collections.work.all();
+  return all
+    .filter(({ slug }) => slugs.includes(slug))
+    .sort((a, b) => (a.entry.order ?? 0) - (b.entry.order ?? 0))
+    .map(({ slug, entry }) => ({ slug, title: entry.title, summary: entry.summary, cover: entry.cover }));
+}
+
 // placeholder.png у теці не видаляти: без жодного файлу там збірка не проходить
 
 /** Картинка з Keystatic ("@/assets/work/…") як статичний імпорт Next. */

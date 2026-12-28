@@ -50,8 +50,9 @@
 - Сторінка «Контакти» (`src/sections/ContactPage.tsx`, адреси `/contact` і `/en/contact`): `ContactLinks`, `ContactRequest` з тим самим `ContactForm`. Опис: `docs/contact.md`.
 - Збирає сторінку `src/sections/HomePage.tsx`; її показують `src/app/(uk)/page.tsx` і `src/app/(en)/en/page.tsx` зі спільною оболонкою `src/app/RootShell.tsx`.
 - Сторінка кейсу (`src/sections/WorkCase.tsx` і `CaseText.tsx`, адреса `/work/[slug]`): дані з Keystatic через `src/lib/work.ts`, опис: `docs/work.md`.
+- `SelectedWorks` (`src/sections/SelectedWorks.tsx`): «Вибрані роботи» на головній, картки `WorkCard` з Keystatic.
 - `HomeAbout` (`src/sections/HomeAbout.tsx`): коротко про мене на головній.
-- Ще немає: блоків «Вибрані роботи», «Деталі та компоненти», «Що я шукаю».
+- Ще немає: блоків «Деталі та компоненти», «Що я шукаю».
 
 ## Форма заявки
 

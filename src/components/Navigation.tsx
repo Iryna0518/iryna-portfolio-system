@@ -11,13 +11,14 @@ export interface NavigationItem {
 
 export const navigationItems: NavigationItem[] = [
   { label: "Головна", href: "/" },
+  { label: "Роботи", href: "/#works" },
   { label: "Процес", href: "/#process" },
   { label: "Про мене", href: "/about" },
   { label: "Контакти", href: "/contact" },
 ];
 
 export interface NavigationProps {
-  /** Пункти меню. За замовчуванням: Головна, Процес, Про мене, Контакти. */
+  /** Пункти меню. За замовчуванням: Головна, Роботи, Процес, Про мене, Контакти. */
   items?: NavigationItem[];
   /** `href` активного пункту. Порожній або відсутній: активного немає. */
   activeHref?: string;
