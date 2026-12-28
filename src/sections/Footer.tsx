@@ -9,10 +9,14 @@ import Link from "next/link";
 
 /** Футер з контактами: на кожній сторінці. Канали без посилання не показуємо. */
 export function Footer() {
-  const lang = localeFromPath(usePathname());
+  const pathname = usePathname();
+  const lang = localeFromPath(pathname);
   const text = footerText[lang];
   const aboutLabel = navItems(lang).find((item) => item.href === paths.about[lang])?.label;
   const channels = contactChannels.filter((channel) => channel.href);
+
+  // В адмінці Keystatic футера немає
+  if (pathname.startsWith("/keystatic")) return null;
 
   return (
     <footer id="footer" aria-labelledby="footer-title" className="px-6 py-8">

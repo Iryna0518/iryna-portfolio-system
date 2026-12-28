@@ -18,6 +18,9 @@ export function Header() {
     document.documentElement.lang = lang;
   }, [lang]);
 
+  // Адмінка Keystatic має власний інтерфейс на весь екран
+  if (pathname.startsWith("/keystatic")) return null;
+
   const page = pathname === paths.about[lang] ? "about" : pathname === paths.contact[lang] ? "contact" : "home";
 
   return (
