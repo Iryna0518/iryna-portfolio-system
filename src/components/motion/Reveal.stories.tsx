@@ -14,7 +14,7 @@ const meta = {
       description: {
         component:
           "Поява при скролі (GSAP ScrollTrigger). Параметри: `children`; елементи позначаються `data-reveal` = " +
-          "`title` | `line` | `item` | `media`, картинки з рухом `data-parallax` = `move` | `inner`; " +
+          "`title` | `line` | `item` | `media` | `card` (картки по черзі, з обкладинкою), картинки з рухом `data-parallax` = `move` | `inner`; " +
           "лінія — компонент `Line`. Стани: ще не зʼявився, поява (0,7–0,8 с, по черзі), зʼявився (назавжди); " +
           "при «зменшити рух» усе видно одразу. Токени: `ink-muted` (лінія). Коли брати: усе нижче першого екрана. " +
           "Код: `<Reveal><section>…</section></Reveal>`.",

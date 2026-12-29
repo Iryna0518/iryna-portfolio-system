@@ -11,7 +11,7 @@ export async function WorkList({ exclude, preview }: { exclude?: string; preview
     <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       {await Promise.all(
         cases.map(async (item) => (
-          <li key={item.slug} data-reveal="item">
+          <li key={item.slug} data-reveal="card">
             <WorkCard
               title={item.title}
               description={item.summary}

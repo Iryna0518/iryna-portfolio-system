@@ -37,8 +37,10 @@ export function WorkCard({
       href={href}
       className={
         "group block overflow-hidden rounded-card border border-line bg-surface " +
-        "transition duration-200 " +
-        "hover:border-ink-muted " +
+        "transition duration-300 ease-out active:duration-150 motion-reduce:transition-none " +
+        "hover:border-ink-muted focus-visible:border-ink-muted active:border-accent " +
+        "motion-safe:hover:-translate-y-1 motion-safe:focus-visible:-translate-y-1 " +
+        "motion-safe:active:translate-y-0 motion-safe:active:scale-98 " +
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-selection"
       }
     >
@@ -53,7 +55,7 @@ export function WorkCard({
         />
       </div>
       <div className="flex flex-col gap-3 p-6">
-        <h3 className="font-heading text-lead font-medium text-ink transition duration-200 group-hover:text-accent">
+        <h3 className="font-heading text-lead font-medium text-ink transition duration-200 motion-reduce:transition-none group-hover:text-accent group-focus-visible:text-accent">
           {title}
         </h3>
         {meta && <p className="font-mono text-caption text-ink-muted">{meta}</p>}

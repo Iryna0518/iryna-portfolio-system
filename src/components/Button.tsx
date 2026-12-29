@@ -25,14 +25,20 @@ export interface ButtonProps
 
 const base =
   "inline-flex items-center justify-center whitespace-nowrap rounded-control font-sans text-body font-semibold " +
-  "transition duration-200 " +
+  "transition duration-200 ease-out active:duration-150 motion-reduce:transition-none " +
+  // Рух лише коли він дозволений у системі: наведення й фокус піднімають, натискання вдавлює
+  "motion-safe:not-aria-disabled:hover:-translate-y-0.5 motion-safe:not-aria-disabled:focus-visible:-translate-y-0.5 " +
+  "motion-safe:not-aria-disabled:active:translate-y-0 motion-safe:not-aria-disabled:active:scale-97 " +
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-selection " +
   "aria-disabled:cursor-not-allowed aria-disabled:opacity-35";
 
 const variants: Record<ButtonVariant, string> = {
-  primary: "bg-accent text-surface not-aria-disabled:hover:opacity-85",
+  primary:
+    "bg-accent text-surface not-aria-disabled:hover:opacity-85 not-aria-disabled:focus-visible:opacity-85 " +
+    "not-aria-disabled:active:opacity-75",
   secondary:
-    "border-2 border-ink-muted text-ink not-aria-disabled:hover:border-ink",
+    "border-2 border-ink-muted text-ink not-aria-disabled:hover:border-ink not-aria-disabled:focus-visible:border-ink " +
+    "not-aria-disabled:active:bg-accent-soft",
 };
 
 const sizes: Record<ButtonSize, string> = {

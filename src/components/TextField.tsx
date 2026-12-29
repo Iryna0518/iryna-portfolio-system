@@ -25,7 +25,8 @@ export interface TextFieldProps {
 }
 
 const control =
-  "w-full border-2 bg-surface px-4 py-3 font-sans text-body text-ink transition duration-200 " +
+  "w-full border-2 bg-surface px-4 py-3 font-sans text-body text-ink transition duration-200 ease-out motion-reduce:transition-none " +
+  "active:bg-canvas " +
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-selection";
 
 /**
@@ -57,7 +58,9 @@ export function TextField({
     "aria-invalid": error ? true : undefined,
     "aria-describedby": message ? messageId : undefined,
   };
-  const border = error ? "border-danger" : "border-ink-muted";
+  const border = error
+    ? "border-danger"
+    : "border-ink-muted hover:border-ink focus-visible:border-accent active:border-accent";
 
   return (
     <div className="flex flex-col gap-2">

@@ -3,12 +3,18 @@
 import { useRef, type ReactNode } from "react";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 
-/** Вид появи: `title` (по словах, разом із `Words`), `line`, `item`, `media`. */
-export type RevealKind = "title" | "line" | "item" | "media";
+/** Вид появи: `title` (по словах, разом із `Words`), `line`, `item`, `media`, `card`. */
+export type RevealKind = "title" | "line" | "item" | "media" | "card";
 
 /** Пауза між сусідніми елементами, що зʼявляються разом, і її межа. */
 const STEP = 0.12;
 const MAX_DELAY = 0.6;
+/** Картки кейсів ідуть помітно по черзі, тому пауза між ними більша. */
+const CARD_STEP = 0.25;
+const CARD_MAX_DELAY = 1;
+
+/** Елементи всередині картки (обкладинка) зʼявляються разом із нею. */
+const inside = (card: HTMLElement) => Array.from(card.querySelectorAll<HTMLElement>("[data-reveal]"));
 
 const done = (el: HTMLElement) => el.setAttribute("data-reveal-done", "");
 
@@ -25,6 +31,7 @@ function hide(el: HTMLElement) {
     gsap.set(el, { opacity: 1, clipPath: "inset(0% 0% 100% 0%)" });
   } else {
     gsap.set(el, { opacity: 0, y: 48 });
+    if (kind === "card") inside(el).forEach(hide);
   }
 }
 
@@ -42,6 +49,7 @@ function play(el: HTMLElement, delay: number) {
     gsap.to(el, { clipPath: "inset(0% 0% 0% 0%)", delay, duration: 0.8, ease: "power2.inOut", clearProps: "clipPath" });
   } else {
     gsap.to(el, { opacity: 1, y: 0, delay, duration: 0.7, ease: "power3.out", clearProps: "transform" });
+    if (kind === "card") inside(el).forEach((child) => play(child, delay));
   }
 }
 
@@ -85,6 +93,8 @@ export function Reveal({ children }: { children: ReactNode }) {
           items.forEach(done);
           items = [];
         }
+        // Вміст картки окремо не запускаємо: ним керує сама картка
+        items = items.filter((el) => !el.parentElement?.closest('[data-reveal="card"]'));
         items.forEach(hide);
 
         // Наступний кадр: після переходу на сторінку прокрутка вже стоїть на місці
@@ -96,7 +106,16 @@ export function Reveal({ children }: { children: ReactNode }) {
                 once: true,
                 onEnter: (batch) =>
                   context.add(() => {
-                    batch.forEach((el, index) => play(el as HTMLElement, Math.min(index * STEP, MAX_DELAY)));
+                    // Картки й решта елементів рахують свою чергу окремо
+                    let cards = 0;
+                    let others = 0;
+                    (batch as HTMLElement[]).forEach((el) => {
+                      const delay =
+                        el.dataset.reveal === "card"
+                          ? Math.min(cards++ * CARD_STEP, CARD_MAX_DELAY)
+                          : Math.min(others++ * STEP, MAX_DELAY);
+                      play(el, delay);
+                    });
                   }),
               });
             }
