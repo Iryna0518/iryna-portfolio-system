@@ -29,7 +29,7 @@ const base =
   // Рух лише коли він дозволений у системі: наведення й фокус піднімають, натискання вдавлює
   "motion-safe:not-aria-disabled:hover:-translate-y-0.5 motion-safe:not-aria-disabled:focus-visible:-translate-y-0.5 " +
   "motion-safe:not-aria-disabled:active:translate-y-0 motion-safe:not-aria-disabled:active:scale-97 " +
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-selection " +
+  "outline-selection focus-visible:outline-2 focus-visible:outline-offset-2 " +
   "aria-disabled:cursor-not-allowed aria-disabled:opacity-35";
 
 const variants: Record<ButtonVariant, string> = {

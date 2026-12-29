@@ -27,7 +27,7 @@ export interface TextFieldProps {
 const control =
   "w-full border-2 bg-surface px-4 py-3 font-sans text-body text-ink transition duration-200 ease-out " +
   "active:bg-canvas " +
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-selection";
+  "outline-selection focus-visible:outline-2 focus-visible:outline-offset-2";
 
 /**
  * Поле форми з міткою, підказкою та станом «помилка», однорядкове або багаторядкове.

@@ -41,7 +41,7 @@ export function WorkCard({
         "hover:border-ink-muted focus-visible:border-ink-muted active:border-accent " +
         "motion-safe:hover:-translate-y-1 motion-safe:focus-visible:-translate-y-1 " +
         "motion-safe:active:translate-y-0 motion-safe:active:scale-98 " +
-        "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-selection"
+        "outline-selection focus-visible:outline-2 focus-visible:outline-offset-2"
       }
     >
       <div data-reveal="media" data-parallax="inner" className="relative aspect-cover w-full overflow-hidden">

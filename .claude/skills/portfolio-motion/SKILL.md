@@ -55,7 +55,7 @@ description: Правила руху в цьому портфоліо. Вико�
 
 ## Мікровзаємодії: лише Tailwind
 
-Hover, focus-visible, active для кнопок, карток, полів роби класами, без GSAP. Зразки: `Button.tsx`, `WorkCard.tsx`, `TextField.tsx`. Фокус з клавіатури виглядає як hover плюс контур `selection`. Зміни станів описуй в історії компонента.
+Hover, focus-visible, active для кнопок, карток, полів роби класами, без GSAP. Зразки: `Button.tsx`, `WorkCard.tsx`, `TextField.tsx`. Фокус з клавіатури виглядає як hover плюс контур `selection`. Зміни станів описуй в історії компонента. Контур фокуса видно одразу: `outline-selection` стоїть без `focus-visible:`, бо `transition` анімує й колір контуру, і він би проступав поступово.
 
 Виняток: збільшення елементів у `DragCanvas`, бо там transform уже належить GSAP. На елементі, яким керує GSAP, класи `scale-*` і `translate-*` не спрацюють: GSAP пише інлайном `scale: none`, `translate: none`.
 
