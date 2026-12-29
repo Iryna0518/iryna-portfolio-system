@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, type ReactNode } from "react";
-import { gsap, motionQueries, ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { gsap, motionQueries, resetMotion, ScrollTrigger, useGSAP } from "@/lib/gsap";
 
 /** Вид появи: `title` (по словах, разом із `Words`), `line`, `item`, `media`, `card`. */
 export type RevealKind = "title" | "line" | "item" | "media" | "card";
@@ -105,6 +105,8 @@ export function Reveal({ children }: { children: ReactNode }) {
 
   useGSAP(
     () => {
+      // Уже показані після повернення на сторінку мають лишитися видимими
+      root.current?.querySelectorAll("[data-reveal-done]").forEach(resetMotion);
       const media = gsap.matchMedia();
       media.add(motionQueries, (context) => {
         const calm = Boolean(context.conditions?.calm);

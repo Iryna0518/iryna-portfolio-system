@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, type ReactNode } from "react";
-import { gsap, motionQueries, useGSAP } from "@/lib/gsap";
+import { gsap, motionQueries, resetMotion, useGSAP } from "@/lib/gsap";
 
 /** Роль елемента на першому екрані: визначає, коли й як він зʼявляється. */
 export type IntroRole = "label" | "title" | "text" | "actions" | "media";
@@ -19,6 +19,8 @@ export function Intro({ children }: { children: ReactNode }) {
 
   useGSAP(
     () => {
+      // Після повернення на сторінку починаємо з чистого стану, як уперше
+      root.current?.querySelectorAll("[data-intro]").forEach(resetMotion);
       const media = gsap.matchMedia();
       media.add(motionQueries, (context) => {
         // «Зменшити рух»: лишається тільки плавне проявлення, без зсувів і масштабу

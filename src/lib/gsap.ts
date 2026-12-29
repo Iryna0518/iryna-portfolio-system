@@ -13,4 +13,12 @@ const motionQueries = {
   calm: "(prefers-reduced-motion: reduce)",
 };
 
-export { Draggable, gsap, motionQueries, ScrollTrigger, useGSAP };
+/**
+ * Прибирає інлайн-стилі, які лишив GSAP на елементі й словах у ньому. Потрібно після повернення
+ * на сторінку: відкат анімації може повернути прозорий початковий стан (Next лише ховає сторінку).
+ */
+function resetMotion(el: Element) {
+  [el, ...el.querySelectorAll("[data-intro-word]")].forEach((node) => node.removeAttribute("style"));
+}
+
+export { Draggable, gsap, motionQueries, resetMotion, ScrollTrigger, useGSAP };
