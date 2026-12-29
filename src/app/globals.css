@@ -102,3 +102,24 @@
     animation: intro-fallback 0s 3s forwards;
   }
 }
+
+/* Перехід між сторінками (компонент PageFade): простий crossfade */
+::view-transition-old(.page),
+::view-transition-new(.page) {
+  animation-duration: 250ms;
+  animation-timing-function: ease;
+}
+
+/* Під час переходу кліки проходять на сторінку */
+::view-transition {
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}

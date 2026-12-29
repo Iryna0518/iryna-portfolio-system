@@ -1,3 +1,4 @@
+import { PageFade } from "@/components/motion/PageFade";
 import { siteText } from "@/content/site";
 import { pageMeta } from "@/lib/seo";
 import { HomePage } from "@/sections/HomePage";
@@ -5,5 +6,9 @@ import { HomePage } from "@/sections/HomePage";
 export const metadata = pageMeta(siteText.en.title, siteText.en.description);
 
 export default function Page() {
-  return <HomePage lang="en" />;
+  return (
+    <PageFade>
+      <HomePage lang="en" />
+    </PageFade>
+  );
 }

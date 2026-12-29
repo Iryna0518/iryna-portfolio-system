@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageFade } from "@/components/motion/PageFade";
 import { notFound } from "next/navigation";
 import { getPreview, type Preview } from "@/lib/preview";
 import { getCase, getCaseCards, getPublishedSlugs, workImage } from "@/lib/work";
@@ -35,8 +36,10 @@ export default async function Page({ params }: PageProps<"/work/[slug]">) {
   if (!(await getCaseCards(preview)).some((item) => item.slug === slug)) notFound();
 
   return (
-    <main>
-      <WorkCase slug={slug} lang="uk" preview={preview} />
-    </main>
+    <PageFade>
+      <main>
+        <WorkCase slug={slug} lang="uk" preview={preview} />
+      </main>
+    </PageFade>
   );
 }
