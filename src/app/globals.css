@@ -79,3 +79,18 @@
     @apply bg-canvas font-sans text-body text-ink antialiased;
   }
 }
+
+/* Перший екран (компонент Intro): до старту GSAP елементи сховані, щоб не блимали.
+   Без JavaScript і з «зменшити рух» не ховаються. Якщо скрипт не прийшов за 3 с, CSS показує все сам. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-intro] {
+    opacity: 0;
+    animation: intro-fallback 0s 3s forwards;
+  }
+}
+
+@keyframes intro-fallback {
+  to {
+    opacity: 1;
+  }
+}

@@ -1,3 +1,5 @@
+import { Intro } from "@/components/motion/Intro";
+import { Words } from "@/components/motion/Words";
 import Image from "next/image";
 import Link from "next/link";
 import type { Locale } from "@/content/locale";
@@ -20,27 +22,31 @@ export async function WorkCase({ slug, lang, preview }: { slug: string; lang: Lo
   return (
     <article id="case" aria-labelledby="case-title" className="break-words px-6 py-section">
       <div className="mx-auto flex max-w-content flex-col gap-8">
-        <header className="flex flex-col items-start gap-4">
-          {entry.draft && <p className="font-mono text-caption text-danger">{text.draft}</p>}
-          <p className="font-mono text-caption text-ink-muted">{text.types[entry.type]}</p>
-          <h1 id="case-title" className="font-heading text-heading text-ink lg:text-display">
-            {entry.title}
-          </h1>
-          <p className="text-lead text-ink-muted">{entry.summary}</p>
-          <p className="font-mono text-caption text-ink-muted">
-            {[entry.role, entry.year, ...entry.tags].join(" · ")}
-          </p>
-        </header>
-        {entry.cover && (
-          <Image
-            src={await workImage(entry.cover, preview)}
-            unoptimized={Boolean(preview?.ref)}
-            alt={entry.coverAlt}
-            preload
-            sizes="100vw"
-            className="h-auto w-full rounded-panel"
-          />
-        )}
+        <Intro>
+          <header className="flex flex-col items-start gap-4">
+            {entry.draft && <p className="font-mono text-caption text-danger">{text.draft}</p>}
+            <p data-intro="label" className="font-mono text-caption text-ink-muted">{text.types[entry.type]}</p>
+            <h1 data-intro="title" id="case-title" className="font-heading text-heading text-ink lg:text-display">
+              <Words text={entry.title} />
+            </h1>
+            <p data-intro="text" className="text-lead text-ink-muted">{entry.summary}</p>
+            <p data-intro="text" className="font-mono text-caption text-ink-muted">
+              {[entry.role, entry.year, ...entry.tags].join(" · ")}
+            </p>
+          </header>
+          {entry.cover && (
+            <div data-intro="media">
+              <Image
+                src={await workImage(entry.cover, preview)}
+                unoptimized={Boolean(preview?.ref)}
+                alt={entry.coverAlt}
+                preload
+                sizes="100vw"
+                className="h-auto w-full rounded-panel"
+              />
+            </div>
+          )}
+        </Intro>
         <CaseText node={node} preview={preview} />
         {hasOther && (
           <section aria-labelledby="other-title" className="flex flex-col gap-6 pt-8">

@@ -1,3 +1,5 @@
+import { Intro } from "@/components/motion/Intro";
+import { Words } from "@/components/motion/Words";
 import type { Locale } from "@/content/locale";
 import { workText } from "@/content/work";
 import { getPreview, type Preview } from "@/lib/preview";
@@ -16,14 +18,18 @@ async function Index({ lang, preview }: { lang: Locale; preview: Preview | null 
 
   return (
     <main>
-      <section aria-labelledby="work-title" className="px-6 py-section">
-        <div className="mx-auto flex max-w-content flex-col gap-8">
-          <h1 id="work-title" className="font-heading text-heading text-ink lg:text-display">
-            {text.list}
-          </h1>
-          {count ? <WorkList preview={preview} /> : <p className="text-body text-ink-muted">{text.empty}</p>}
-        </div>
-      </section>
+      <Intro>
+        <section aria-labelledby="work-title" className="px-6 py-section">
+          <div className="mx-auto flex max-w-content flex-col gap-8">
+            <h1 data-intro="title" id="work-title" className="font-heading text-heading text-ink lg:text-display">
+              <Words text={text.list} />
+            </h1>
+            <div data-intro="media">
+              {count ? <WorkList preview={preview} /> : <p className="text-body text-ink-muted">{text.empty}</p>}
+            </div>
+          </div>
+        </section>
+      </Intro>
     </main>
   );
 }
