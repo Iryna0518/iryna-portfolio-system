@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { siteText } from "@/content/site";
 import { Footer } from "@/sections/Footer";
 import { Header } from "@/sections/Header";
+import { PreviewBanner } from "@/sections/PreviewBanner";
 import { fontVariables } from "./fonts";
 import "./globals.css";
 
@@ -22,6 +23,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: initScript }} />
       </head>
       <body>
+        <Suspense>
+          <PreviewBanner />
+        </Suspense>
         {/* Suspense: на динамічних адресах (адмінка) адреса відома лише під час запиту */}
         <Suspense>
           <Header />

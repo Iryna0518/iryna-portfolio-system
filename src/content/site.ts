@@ -14,7 +14,8 @@ export function navItems(lang: Locale) {
   const home = paths.home[lang];
   const hrefs: Record<NavKey, string> = {
     home,
-    works: `${home}#works`,
+    // Сторінка робіт поки лише українською
+    works: lang === "uk" ? "/work" : `${home}#works`,
     process: `${home}#process`,
     about: paths.about[lang],
     contacts: paths.contact[lang],

@@ -1,10 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Locale } from "@/content/locale";
-import { paths } from "@/content/site";
 import { workText } from "@/content/work";
-import { getCase, workImage } from "@/lib/work";
+import { getCase, getCaseCards, workImage } from "@/lib/work";
 import { CaseText } from "./CaseText";
+import { WorkList } from "./WorkList";
 
 /** Сторінка кейсу: тип, назва, короткий опис, обкладинка, текст. */
 export async function WorkCase({ slug, lang }: { slug: string; lang: Locale }) {
@@ -14,6 +14,7 @@ export async function WorkCase({ slug, lang }: { slug: string; lang: Locale }) {
 
   const text = workText[lang];
   const { node } = await entry.content();
+  const hasOther = (await getCaseCards()).some((item) => item.slug !== slug);
 
   return (
     <article id="case" aria-labelledby="case-title" className="break-words px-6 py-section">
@@ -25,22 +26,33 @@ export async function WorkCase({ slug, lang }: { slug: string; lang: Locale }) {
             {entry.title}
           </h1>
           <p className="text-lead text-ink-muted">{entry.summary}</p>
+          <p className="font-mono text-caption text-ink-muted">
+            {[entry.role, entry.year, ...entry.tags].join(" · ")}
+          </p>
         </header>
         {entry.cover && (
           <Image
             src={await workImage(entry.cover)}
-            alt=""
+            alt={entry.coverAlt}
             preload
             sizes="100vw"
             className="h-auto w-full rounded-panel"
           />
         )}
         <CaseText node={node} />
+        {hasOther && (
+          <section aria-labelledby="other-title" className="flex flex-col gap-6 pt-8">
+            <h2 id="other-title" className="font-heading text-heading text-ink">
+              {text.other}
+            </h2>
+            <WorkList exclude={slug} />
+          </section>
+        )}
         <Link
-          href={paths.home[lang]}
+          href="/work"
           className="self-start py-1 text-body text-ink underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-selection"
         >
-          {text.back}
+          {text.allWorks}
         </Link>
       </div>
     </article>

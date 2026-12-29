@@ -51,6 +51,7 @@
 - Збирає сторінку `src/sections/HomePage.tsx`; її показують `src/app/(uk)/page.tsx` і `src/app/(en)/en/page.tsx` зі спільною оболонкою `src/app/RootShell.tsx`.
 - Сторінка кейсу (`src/sections/WorkCase.tsx` і `CaseText.tsx`, адреса `/work/[slug]`): дані з Keystatic через `src/lib/work.ts`, опис: `docs/work.md`.
 - `SelectedWorks` (`src/sections/SelectedWorks.tsx`): «Вибрані роботи» на головній, картки `WorkCard` з Keystatic.
+- Сторінка «Роботи» (`src/sections/WorkIndex.tsx`, адреса `/work`) і превʼю чернеток (`src/app/preview`, `PreviewBanner`): `docs/work.md`.
 - `HomeAbout` (`src/sections/HomeAbout.tsx`): коротко про мене на головній.
 - Ще немає: блоків «Деталі та компоненти», «Що я шукаю».
 

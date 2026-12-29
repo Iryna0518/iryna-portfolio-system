@@ -22,6 +22,8 @@ const meta = {
 **Параметри.**
 - \`title\`: назва роботи.
 - \`description\`: короткий опис, одне-два речення про проблему користувача.
+- \`meta\`: роль і рік одним рядком (\`font-mono\`, \`text-caption\`).
+- \`tags\`: короткі мітки проєкту в рамках \`line\` з радіусом \`rounded-control\`.
 - \`cover\`: обкладинка. Картинку клади в теку \`src/assets\` і імпортуй у код, не бери з \`public\`.
 - \`coverAlt\`: опис обкладинки для скрінрідера. Порожній, якщо картинка суто декоративна.
 - \`href\`: куди веде картка.
@@ -57,6 +59,8 @@ import { WorkCard } from "@/components/WorkCard";
   argTypes: {
     title: { control: "text" },
     description: { control: "text" },
+    meta: { control: "text" },
+    tags: { control: "object" },
     coverAlt: { control: "text" },
     href: { control: "text" },
     cover: { control: false },
@@ -65,6 +69,8 @@ import { WorkCard } from "@/components/WorkCard";
     title: "Лендинг доставки квітів",
     description:
       "Людина хоче замовити букет на конкретну дату, але важко зрозуміти ціну й терміни доставки.",
+    meta: "UI/UX-дизайнерка · 2026",
+    tags: ["Вебсайт", "Лендинг"],
     cover,
     coverAlt: "Макет лендингу доставки квітів",
     href: "#",

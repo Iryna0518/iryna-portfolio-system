@@ -7,6 +7,10 @@ export interface WorkCardProps {
   title: string;
   /** Короткий опис: яку проблему користувача розв'язує робота. */
   description: string;
+  /** Роль і рік одним рядком. */
+  meta?: string;
+  /** Короткі мітки проєкту. */
+  tags?: string[];
   /** Обкладинка: імпортована картинка з теки assets. */
   cover: StaticImageData;
   /** Опис обкладинки для скрінрідера. Якщо картинка суто декоративна, лиши порожнім. */
@@ -24,6 +28,8 @@ export function WorkCard({
   description,
   cover,
   coverAlt = "",
+  meta,
+  tags,
   href,
 }: WorkCardProps) {
   return (
@@ -49,7 +55,17 @@ export function WorkCard({
         <h3 className="font-heading text-lead font-medium text-ink transition duration-200 group-hover:text-accent">
           {title}
         </h3>
+        {meta && <p className="font-mono text-caption text-ink-muted">{meta}</p>}
         <p className="text-body text-ink-muted">{description}</p>
+        {tags && tags.length > 0 && (
+          <ul className="flex flex-wrap gap-2">
+            {tags.map((tag) => (
+              <li key={tag} className="rounded-control border border-line px-3 py-2 text-caption text-ink-muted">
+                {tag}
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </Link>
   );

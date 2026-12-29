@@ -16,6 +16,8 @@ export default config({
       path: "src/content/work/*/",
       columns: ["title", "order", "draft"],
       format: { contentField: "content" },
+      // Кнопка «Preview» в адмінці: відкриває кейс (і чернетку) на сайті
+      previewUrl: "/preview/start?to=/work/{slug}",
       schema: {
         title: fields.slug({
           name: {
@@ -26,6 +28,12 @@ export default config({
           slug: {
             label: "Page address",
             description: "Last part of the URL: lowercase Latin letters and hyphens. Example: event-finder-app",
+            validation: {
+              pattern: {
+                regex: /^[a-z0-9]+(-[a-z0-9]+)*$/,
+                message: "Use only lowercase Latin letters, digits and hyphens: no spaces or Cyrillic.",
+              },
+            },
           },
         }),
         type: fields.select({
@@ -36,6 +44,25 @@ export default config({
             { label: "Website", value: "web" },
           ],
           defaultValue: "mobile",
+        }),
+        role: fields.text({
+          label: "Your role",
+          description: "What you did in this project. Example: UI/UX designer",
+          validation: { isRequired: true },
+        }),
+        year: fields.text({
+          label: "Year",
+          description: "When the project was made: four digits. Example: 2026",
+          validation: {
+            isRequired: true,
+            pattern: { regex: /^20\d{2}$/, message: "Enter a year as four digits, for example 2026." },
+          },
+        }),
+        tags: fields.array(fields.text({ label: "Tag", validation: { isRequired: true } }), {
+          label: "Tags",
+          description: "One to four short words. Example: Mobile, Prototype",
+          itemLabel: (props) => props.value,
+          validation: { length: { min: 1, max: 4 } },
         }),
         summary: fields.text({
           label: "Short description",
@@ -57,16 +84,23 @@ export default config({
           description: "Picture on the project card. WebP, 3:2, for example 1500 × 1000 px.",
           directory: "src/assets/work",
           publicPath: "@/assets/work/",
+          validation: { isRequired: true },
+        }),
+        coverAlt: fields.text({
+          label: "Cover description",
+          description: "What the cover shows, for screen readers. Example: Three screens of the event app",
+          validation: { isRequired: true },
         }),
         shareImage: fields.image({
           label: "Sharing image",
           description: "Preview shown when the link is shared. JPG or PNG, 1200 × 630 px.",
           directory: "src/assets/work",
           publicPath: "@/assets/work/",
+          validation: { isRequired: true },
         }),
         order: fields.integer({
           label: "Order",
-          description: "Position in the list: the smallest number goes first. Example: 1",
+          description: "Position in the list: the smallest number goes first. Do not repeat numbers. Example: 1",
           defaultValue: 1,
           validation: { isRequired: true, min: 1 },
         }),
