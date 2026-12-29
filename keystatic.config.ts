@@ -5,9 +5,11 @@ import { collection, config, fields } from "@keystatic/core";
 const useGitHub =
   process.env.NODE_ENV === "production" || process.env.NEXT_PUBLIC_KEYSTATIC_GITHUB === "1";
 
+export const repo = "Iryna0518/iryna-portfolio-system";
+
 export default config({
   storage: useGitHub
-    ? { kind: "github", repo: { owner: "Iryna0518", name: "iryna-portfolio-system" } }
+    ? { kind: "github", repo }
     : { kind: "local" },
   collections: {
     work: collection({

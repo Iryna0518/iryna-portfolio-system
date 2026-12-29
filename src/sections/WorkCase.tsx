@@ -2,19 +2,20 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Locale } from "@/content/locale";
 import { workText } from "@/content/work";
+import type { Preview } from "@/lib/preview";
 import { getCase, getCaseCards, workImage } from "@/lib/work";
 import { CaseText } from "./CaseText";
 import { WorkList } from "./WorkList";
 
 /** Сторінка кейсу: тип, назва, короткий опис, обкладинка, текст. */
-export async function WorkCase({ slug, lang }: { slug: string; lang: Locale }) {
+export async function WorkCase({ slug, lang, preview }: { slug: string; lang: Locale; preview: Preview | null }) {
   "use cache";
-  const entry = await getCase(slug);
+  const entry = await getCase(slug, preview);
   if (!entry) return null;
 
   const text = workText[lang];
   const { node } = await entry.content();
-  const hasOther = (await getCaseCards()).some((item) => item.slug !== slug);
+  const hasOther = (await getCaseCards(preview)).some((item) => item.slug !== slug);
 
   return (
     <article id="case" aria-labelledby="case-title" className="break-words px-6 py-section">
@@ -32,20 +33,21 @@ export async function WorkCase({ slug, lang }: { slug: string; lang: Locale }) {
         </header>
         {entry.cover && (
           <Image
-            src={await workImage(entry.cover)}
+            src={await workImage(entry.cover, preview)}
+            unoptimized={Boolean(preview?.ref)}
             alt={entry.coverAlt}
             preload
             sizes="100vw"
             className="h-auto w-full rounded-panel"
           />
         )}
-        <CaseText node={node} />
+        <CaseText node={node} preview={preview} />
         {hasOther && (
           <section aria-labelledby="other-title" className="flex flex-col gap-6 pt-8">
             <h2 id="other-title" className="font-heading text-heading text-ink">
               {text.other}
             </h2>
-            <WorkList exclude={slug} />
+            <WorkList exclude={slug} preview={preview} />
           </section>
         )}
         <Link

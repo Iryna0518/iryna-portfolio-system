@@ -45,6 +45,7 @@ export function WorkCard({
       <div className="relative aspect-cover w-full">
         <Image
           src={cover}
+          unoptimized={cover.src.startsWith("https://")}
           alt={coverAlt}
           fill
           sizes="(min-width: 768px) 33vw, 100vw"

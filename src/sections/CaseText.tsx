@@ -1,6 +1,7 @@
 import Markdoc, { type Node, type RenderableTreeNode } from "@markdoc/markdoc";
 import Image from "next/image";
 import { createElement, type ReactNode } from "react";
+import type { Preview } from "@/lib/preview";
 import { workImage } from "@/lib/work";
 
 const heading = "pt-4 font-heading text-ink";
@@ -23,7 +24,7 @@ const classes: Record<string, string> = {
   hr: "border-line",
 };
 
-async function render(node: RenderableTreeNode, key: number): Promise<ReactNode> {
+async function render(node: RenderableTreeNode, key: number, preview: Preview | null): Promise<ReactNode> {
   if (!Markdoc.Tag.isTag(node)) return typeof node === "string" || typeof node === "number" ? node : null;
 
   const { name, attributes, children } = node;
@@ -35,7 +36,8 @@ async function render(node: RenderableTreeNode, key: number): Promise<ReactNode>
     return (
       <Image
         key={key}
-        src={await workImage(attributes.src)}
+        src={await workImage(attributes.src, preview)}
+        unoptimized={Boolean(preview?.ref)}
         alt={attributes.alt ?? ""}
         sizes="(min-width: 1024px) 66vw, 100vw"
         className="h-auto w-full rounded-card"
@@ -45,13 +47,13 @@ async function render(node: RenderableTreeNode, key: number): Promise<ReactNode>
 
   const props: Record<string, unknown> = { key, className: classes[tag] };
   if (tag === "a") props.href = attributes.href;
-  const nested = await Promise.all(children.map(render));
+  const nested = await Promise.all(children.map((child, index) => render(child, index, preview)));
   return createElement(tag, props, ...(nested.length ? [nested] : []));
 }
 
 /** Текст кейсу з Keystatic, оформлений токенами. */
-export async function CaseText({ node }: { node: Node }) {
+export async function CaseText({ node, preview }: { node: Node; preview: Preview | null }) {
   const tree = Markdoc.transform(node);
   const content = Markdoc.Tag.isTag(tree) ? tree.children : [];
-  return <div className="flex flex-col gap-4">{await Promise.all(content.map(render))}</div>;
+  return <div className="flex flex-col gap-4">{await Promise.all(content.map((child, index) => render(child, index, preview)))}</div>;
 }

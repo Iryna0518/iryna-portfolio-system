@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { getPreview, type Preview } from "@/lib/preview";
 import { getCase, getCaseCards, getPublishedSlugs, workImage } from "@/lib/work";
 import { WorkCase } from "@/sections/WorkCase";
 
@@ -13,10 +14,14 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
+  return caseMetadata((await params).slug, await getPreview());
+}
+
+async function caseMetadata(slug: string, preview: Preview | null): Promise<Metadata> {
   "use cache";
-  const entry = await getCase((await params).slug);
+  const entry = await getCase(slug, preview);
   if (!entry) return {};
-  const image = entry.shareImage ? await workImage(entry.shareImage) : null;
+  const image = entry.shareImage ? await workImage(entry.shareImage, preview) : null;
   return {
     title: entry.title,
     description: entry.summary,
@@ -26,11 +31,12 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
 
 export default async function Page({ params }: PageProps<"/work/[slug]">) {
   const { slug } = await params;
-  if (!(await getCaseCards()).some((item) => item.slug === slug)) notFound();
+  const preview = await getPreview();
+  if (!(await getCaseCards(preview)).some((item) => item.slug === slug)) notFound();
 
   return (
     <main>
-      <WorkCase slug={slug} lang="uk" />
+      <WorkCase slug={slug} lang="uk" preview={preview} />
     </main>
   );
 }

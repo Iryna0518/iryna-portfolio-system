@@ -1,8 +1,7 @@
 import { cookies, draftMode } from "next/headers";
 import { redirect } from "next/navigation";
 import type { NextRequest } from "next/server";
-
-const repo = "Iryna0518/iryna-portfolio-system";
+import { repo } from "../../../../keystatic.config";
 
 /** Вмикає превʼю чернеток. На живому сайті лише для того, хто увійшов в адмінку й має право запису. */
 export async function GET(request: NextRequest) {

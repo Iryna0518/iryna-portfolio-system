@@ -1,12 +1,17 @@
 import { homeText } from "@/content/home";
 import type { Locale } from "@/content/locale";
+import { getPreview, type Preview } from "@/lib/preview";
 import { getCaseCards } from "@/lib/work";
 import { WorkList } from "./WorkList";
 
 /** Головна: картки опублікованих кейсів. Без кейсів секції немає. */
 export async function SelectedWorks({ lang }: { lang: Locale }) {
+  return <Cards lang={lang} preview={await getPreview()} />;
+}
+
+async function Cards({ lang, preview }: { lang: Locale; preview: Preview | null }) {
   "use cache";
-  const cases = await getCaseCards();
+  const cases = await getCaseCards(preview);
   if (!cases.length) return null;
 
   return (
@@ -15,7 +20,7 @@ export async function SelectedWorks({ lang }: { lang: Locale }) {
         <h2 id="works-title" className="font-heading text-heading text-ink">
           {homeText[lang].works.title}
         </h2>
-        <WorkList />
+        <WorkList preview={preview} />
       </div>
     </section>
   );
