@@ -42,7 +42,7 @@ export function WorkCard({
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-selection"
       }
     >
-      <div className="relative aspect-cover w-full">
+      <div data-reveal="media" data-parallax="inner" className="relative aspect-cover w-full overflow-hidden">
         <Image
           src={cover}
           unoptimized={cover.src.startsWith("https://")}

@@ -102,35 +102,41 @@ export function ContactForm({ lang }: { lang: Locale }) {
 
           <form action={formAction} onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
             <input type="hidden" name="lang" value={lang} />
-            <TextField
-              id={fieldId("name")}
-              name="name"
-              label={text.labels.name}
-              autoComplete="name"
-              errorPrefix={text.errorPrefix}
-              error={errors.name}
-              defaultValue={state.values.name}
-            />
-            <TextField
-              id={fieldId("email")}
-              name="email"
-              type="email"
-              label={text.labels.email}
-              autoComplete="email"
-              errorPrefix={text.errorPrefix}
-              error={errors.email}
-              defaultValue={state.values.email}
-            />
-            <TextField
-              id={fieldId("message")}
-              name="message"
-              label={text.labels.message}
-              multiline
-              hint={text.messageHint}
-              errorPrefix={text.errorPrefix}
-              error={errors.message}
-              defaultValue={state.values.message}
-            />
+            <div data-reveal="item">
+              <TextField
+                id={fieldId("name")}
+                name="name"
+                label={text.labels.name}
+                autoComplete="name"
+                errorPrefix={text.errorPrefix}
+                error={errors.name}
+                defaultValue={state.values.name}
+              />
+            </div>
+            <div data-reveal="item">
+              <TextField
+                id={fieldId("email")}
+                name="email"
+                type="email"
+                label={text.labels.email}
+                autoComplete="email"
+                errorPrefix={text.errorPrefix}
+                error={errors.email}
+                defaultValue={state.values.email}
+              />
+            </div>
+            <div data-reveal="item">
+              <TextField
+                id={fieldId("message")}
+                name="message"
+                label={text.labels.message}
+                multiline
+                hint={text.messageHint}
+                errorPrefix={text.errorPrefix}
+                error={errors.message}
+                defaultValue={state.values.message}
+              />
+            </div>
 
             {/* Пастка для ботів */}
             <div aria-hidden="true" className="sr-only">
@@ -138,7 +144,7 @@ export function ContactForm({ lang }: { lang: Locale }) {
               <input id="contact-extra" name={honeypotName} type="text" tabIndex={-1} autoComplete="off" />
             </div>
 
-            <div>
+            <div data-reveal="item">
               <Button
                 type="submit"
                 size="lg"

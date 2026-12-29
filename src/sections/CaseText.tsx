@@ -1,3 +1,4 @@
+import { Words } from "@/components/motion/Words";
 import Markdoc, { type Node, type RenderableTreeNode } from "@markdoc/markdoc";
 import Image from "next/image";
 import { createElement, type ReactNode } from "react";
@@ -33,21 +34,34 @@ async function render(node: RenderableTreeNode, key: number, preview: Preview | 
   const tag = name === "h1" ? "h2" : name === "article" ? "div" : name;
 
   if (tag === "img") {
+    // span, а не div: картинка стоїть усередині абзацу
     return (
-      <Image
-        key={key}
-        src={await workImage(attributes.src, preview)}
-        unoptimized={Boolean(preview?.ref)}
-        alt={attributes.alt ?? ""}
-        sizes="(min-width: 1024px) 66vw, 100vw"
-        className="h-auto w-full rounded-card"
-      />
+      <span key={key} data-reveal="media" data-parallax="move" className="block">
+        <Image
+          src={await workImage(attributes.src, preview)}
+          unoptimized={Boolean(preview?.ref)}
+          alt={attributes.alt ?? ""}
+          sizes="(min-width: 1024px) 66vw, 100vw"
+          className="h-auto w-full rounded-card"
+        />
+      </span>
     );
   }
 
   const props: Record<string, unknown> = { key, className: classes[tag] };
   if (tag === "a") props.href = attributes.href;
-  const nested = await Promise.all(children.map((child, index) => render(child, index, preview)));
+  // Поява при скролі: заголовки по словах, лінія зліва направо, решта по черзі.
+  // Абзац із картинкою не позначаємо: картинка зʼявляється сама
+  const hasImage = children.some((child) => Markdoc.Tag.isTag(child) && child.name === "img");
+  const plain = children.every((child) => typeof child === "string");
+  if (tag === "hr") props["data-reveal"] = "line";
+  else if (/^h[2-6]$/.test(tag)) props["data-reveal"] = plain ? "title" : "item";
+  else if (["p", "li", "blockquote", "pre"].includes(tag) && !hasImage) props["data-reveal"] = "item";
+
+  const nested =
+    props["data-reveal"] === "title"
+      ? [createElement(Words, { key: "words", text: children.join("") })]
+      : await Promise.all(children.map((child, index) => render(child, index, preview)));
   return createElement(tag, props, ...(nested.length ? [nested] : []));
 }
 

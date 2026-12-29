@@ -1,5 +1,7 @@
 "use client";
 
+import { Reveal } from "@/components/motion/Reveal";
+import { Words } from "@/components/motion/Words";
 import { useState } from "react";
 import type { Locale } from "@/content/locale";
 import { processText } from "@/content/process";
@@ -47,22 +49,24 @@ export function Process({ lang }: { lang: Locale }) {
   const text = processText[lang];
 
   return (
-    <section id="process" aria-labelledby="process-title" className="px-6">
-      <div className="mx-auto flex max-w-content flex-col gap-8 rounded-panel bg-accent px-6 py-8">
-        <div className="flex flex-col items-center gap-3 text-center text-surface">
-          <h2 id="process-title" className="font-heading text-heading">
-            {text.title}
-          </h2>
-          <p className="border border-surface px-3 py-2 text-body-sm">{text.hint}</p>
+    <Reveal>
+      <section id="process" aria-labelledby="process-title" className="px-6">
+        <div className="mx-auto flex max-w-content flex-col gap-8 rounded-panel bg-accent px-6 py-8">
+          <div className="flex flex-col items-center gap-3 text-center text-surface">
+            <h2 data-reveal="title" id="process-title" className="font-heading text-heading">
+              <Words text={text.title} />
+            </h2>
+            <p data-reveal="item" className="border border-surface px-3 py-2 text-body-sm">{text.hint}</p>
+          </div>
+          <ol className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+            {text.steps.map((step, index) => (
+              <li key={step.name} data-reveal="item">
+                <Envelope number={`0${index + 1}`} {...step} />
+              </li>
+            ))}
+          </ol>
         </div>
-        <ol className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {text.steps.map((step, index) => (
-            <li key={step.name}>
-              <Envelope number={`0${index + 1}`} {...step} />
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
+      </section>
+    </Reveal>
   );
 }

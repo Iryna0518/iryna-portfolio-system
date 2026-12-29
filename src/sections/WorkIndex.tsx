@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/motion/Reveal";
 import { Intro } from "@/components/motion/Intro";
 import { Words } from "@/components/motion/Words";
 import type { Locale } from "@/content/locale";
@@ -24,9 +25,9 @@ async function Index({ lang, preview }: { lang: Locale; preview: Preview | null 
             <h1 data-intro="title" id="work-title" className="font-heading text-heading text-ink lg:text-display">
               <Words text={text.list} />
             </h1>
-            <div data-intro="media">
+            <Reveal>
               {count ? <WorkList preview={preview} /> : <p className="text-body text-ink-muted">{text.empty}</p>}
-            </div>
+            </Reveal>
           </div>
         </section>
       </Intro>

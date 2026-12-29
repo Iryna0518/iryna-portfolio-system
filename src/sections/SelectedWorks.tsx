@@ -1,3 +1,6 @@
+import { Line } from "@/components/motion/Line";
+import { Reveal } from "@/components/motion/Reveal";
+import { Words } from "@/components/motion/Words";
 import { homeText } from "@/content/home";
 import type { Locale } from "@/content/locale";
 import { getPreview, type Preview } from "@/lib/preview";
@@ -15,13 +18,16 @@ async function Cards({ lang, preview }: { lang: Locale; preview: Preview | null 
   if (!cases.length) return null;
 
   return (
-    <section id="works" aria-labelledby="works-title" className="px-6 py-section">
-      <div className="mx-auto flex max-w-content flex-col gap-8">
-        <h2 id="works-title" className="font-heading text-heading text-ink">
-          {homeText[lang].works.title}
-        </h2>
-        <WorkList preview={preview} />
-      </div>
-    </section>
+    <Reveal>
+      <section id="works" aria-labelledby="works-title" className="px-6 py-section">
+        <div className="mx-auto flex max-w-content flex-col gap-8">
+          <Line />
+          <h2 data-reveal="title" id="works-title" className="font-heading text-heading text-ink">
+            <Words text={homeText[lang].works.title} />
+          </h2>
+          <WorkList preview={preview} />
+        </div>
+      </section>
+    </Reveal>
   );
 }

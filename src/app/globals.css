@@ -94,3 +94,11 @@
     opacity: 1;
   }
 }
+
+/* Поява при скролі (компонент Reveal): те саме правило для елементів, що ще не зʼявилися */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-reveal-root] [data-reveal]:not([data-reveal-done]) {
+    opacity: 0;
+    animation: intro-fallback 0s 3s forwards;
+  }
+}
