@@ -25,7 +25,7 @@ export interface ButtonProps
 
 const base =
   "inline-flex items-center justify-center whitespace-nowrap rounded-control font-sans text-body font-semibold " +
-  "transition duration-200 ease-out active:duration-150 motion-reduce:transition-none " +
+  "transition duration-200 ease-out active:duration-150 " +
   // Рух лише коли він дозволений у системі: наведення й фокус піднімають, натискання вдавлює
   "motion-safe:not-aria-disabled:hover:-translate-y-0.5 motion-safe:not-aria-disabled:focus-visible:-translate-y-0.5 " +
   "motion-safe:not-aria-disabled:active:translate-y-0 motion-safe:not-aria-disabled:active:scale-97 " +

@@ -7,4 +7,10 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, Draggable);
 
-export { Draggable, gsap, ScrollTrigger, useGSAP };
+/** Умови для `gsap.matchMedia()`: callback виконується за будь-якого значення налаштування «зменшити рух». */
+const motionQueries = {
+  full: "(prefers-reduced-motion: no-preference)",
+  calm: "(prefers-reduced-motion: reduce)",
+};
+
+export { Draggable, gsap, motionQueries, ScrollTrigger, useGSAP };

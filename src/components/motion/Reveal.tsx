@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, type ReactNode } from "react";
-import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { gsap, motionQueries, ScrollTrigger, useGSAP } from "@/lib/gsap";
 
 /** Вид появи: `title` (по словах, разом із `Words`), `line`, `item`, `media`, `card`. */
 export type RevealKind = "title" | "line" | "item" | "media" | "card";
@@ -19,9 +19,20 @@ const inside = (card: HTMLElement) => Array.from(card.querySelectorAll<HTMLEleme
 const done = (el: HTMLElement) => el.setAttribute("data-reveal-done", "");
 
 /** Ставить елемент у стан «ще не зʼявився». */
-function hide(el: HTMLElement) {
+function hide(el: HTMLElement, calm: boolean) {
   const kind = el.dataset.reveal as RevealKind;
   gsap.set(el, { animation: "none" });
+  // «Зменшити рух»: усе лише проявляється
+  if (calm) {
+    if (kind === "title") {
+      gsap.set(el.querySelectorAll("[data-intro-word]"), { opacity: 0 });
+      gsap.set(el, { opacity: 1 });
+    } else {
+      gsap.set(el, { opacity: 0 });
+      if (kind === "card") inside(el).forEach((child) => hide(child, calm));
+    }
+    return;
+  }
   if (kind === "title") {
     gsap.set(el.querySelectorAll("[data-intro-word]"), { opacity: 0, y: 32 });
     gsap.set(el, { opacity: 1 });
@@ -31,14 +42,23 @@ function hide(el: HTMLElement) {
     gsap.set(el, { opacity: 1, clipPath: "inset(0% 0% 100% 0%)" });
   } else {
     gsap.set(el, { opacity: 0, y: 48 });
-    if (kind === "card") inside(el).forEach(hide);
+    if (kind === "card") inside(el).forEach((child) => hide(child, calm));
   }
 }
 
 /** Одна поява: 0,7–0,8 с. */
-function play(el: HTMLElement, delay: number) {
+function play(el: HTMLElement, delay: number, calm: boolean) {
   const kind = el.dataset.reveal as RevealKind;
   done(el);
+  if (calm) {
+    if (kind === "title") {
+      gsap.to(el.querySelectorAll("[data-intro-word]"), { opacity: 1, delay, duration: 0.5, stagger: { amount: 0.2 } });
+    } else {
+      gsap.to(el, { opacity: 1, delay, duration: 0.7, ease: "power1.out" });
+      if (kind === "card") inside(el).forEach((child) => play(child, delay, calm));
+    }
+    return;
+  }
   if (kind === "title") {
     gsap.to(el.querySelectorAll("[data-intro-word]"), {
       opacity: 1, y: 0, delay, duration: 0.5, ease: "power3.out", stagger: { amount: 0.2 }, clearProps: "transform",
@@ -49,7 +69,7 @@ function play(el: HTMLElement, delay: number) {
     gsap.to(el, { clipPath: "inset(0% 0% 0% 0%)", delay, duration: 0.8, ease: "power2.inOut", clearProps: "clipPath" });
   } else {
     gsap.to(el, { opacity: 1, y: 0, delay, duration: 0.7, ease: "power3.out", clearProps: "transform" });
-    if (kind === "card") inside(el).forEach((child) => play(child, delay));
+    if (kind === "card") inside(el).forEach((child) => play(child, delay, calm));
   }
 }
 
@@ -86,7 +106,8 @@ export function Reveal({ children }: { children: ReactNode }) {
   useGSAP(
     () => {
       const media = gsap.matchMedia();
-      media.add("(prefers-reduced-motion: no-preference)", (context) => {
+      media.add(motionQueries, (context) => {
+        const calm = Boolean(context.conditions?.calm);
         let items = gsap.utils.toArray<HTMLElement>("[data-reveal]:not([data-reveal-done])", root.current);
         // Скрипт запізнився, і CSS уже показав контент: не ховаємо його вдруге
         if (items.length && getComputedStyle(items[0]).opacity === "1") {
@@ -95,7 +116,7 @@ export function Reveal({ children }: { children: ReactNode }) {
         }
         // Вміст картки окремо не запускаємо: ним керує сама картка
         items = items.filter((el) => !el.parentElement?.closest('[data-reveal="card"]'));
-        items.forEach(hide);
+        items.forEach((el) => hide(el, calm));
 
         // Наступний кадр: після переходу на сторінку прокрутка вже стоїть на місці
         const frame = requestAnimationFrame(() => {
@@ -114,12 +135,12 @@ export function Reveal({ children }: { children: ReactNode }) {
                         el.dataset.reveal === "card"
                           ? Math.min(cards++ * CARD_STEP, CARD_MAX_DELAY)
                           : Math.min(others++ * STEP, MAX_DELAY);
-                      play(el, delay);
+                      play(el, delay, calm);
                     });
                   }),
               });
             }
-            gsap.utils.toArray<HTMLElement>("[data-parallax]", root.current).forEach(parallax);
+            if (!calm) gsap.utils.toArray<HTMLElement>("[data-parallax]", root.current).forEach(parallax);
           });
         });
         return () => cancelAnimationFrame(frame);

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, type ReactNode } from "react";
-import { gsap, useGSAP } from "@/lib/gsap";
+import { gsap, motionQueries, useGSAP } from "@/lib/gsap";
 
 /** Роль елемента на першому екрані: визначає, коли й як він зʼявляється. */
 export type IntroRole = "label" | "title" | "text" | "actions" | "media";
@@ -20,7 +20,9 @@ export function Intro({ children }: { children: ReactNode }) {
   useGSAP(
     () => {
       const media = gsap.matchMedia();
-      media.add("(prefers-reduced-motion: no-preference)", () => {
+      media.add(motionQueries, (context) => {
+        // «Зменшити рух»: лишається тільки плавне проявлення, без зсувів і масштабу
+        const calm = Boolean(context.conditions?.calm);
         const items = gsap.utils.toArray<HTMLElement>("[data-intro]", root.current);
         // Скрипт запізнився, і CSS уже показав контент: не ховаємо його вдруге
         if (!items.length || getComputedStyle(items[0]).opacity === "1") return;
@@ -34,10 +36,10 @@ export function Intro({ children }: { children: ReactNode }) {
           // Початковий стан ставимо одразу, до першого кадру, інакше слова й фото можуть блимнути
           if (role === "title") {
             const words = item.querySelectorAll("[data-intro-word]");
-            gsap.set(words, { opacity: 0, y: 24 });
+            gsap.set(words, { opacity: 0, y: calm ? 0 : 24 });
             gsap.set(item, { opacity: 1 });
             timeline.to(words, { opacity: 1, y: 0, stagger: { amount: 0.45 }, clearProps: "transform" }, start.title);
-          } else if (role === "media") {
+          } else if (role === "media" && !calm) {
             gsap.set(item, { opacity: 1, clipPath: "inset(0% 0% 100% 0%)" });
             timeline.to(
               item,
@@ -45,7 +47,7 @@ export function Intro({ children }: { children: ReactNode }) {
               start.media,
             );
           } else {
-            gsap.set(item, { opacity: 0, y: 16 });
+            gsap.set(item, { opacity: 0, y: calm ? 0 : 16 });
             timeline.to(item, { opacity: 1, y: 0, clearProps: "transform" }, start[role]);
           }
         }

@@ -81,8 +81,8 @@
 }
 
 /* Перший екран (компонент Intro): до старту GSAP елементи сховані, щоб не блимали.
-   Без JavaScript і з «зменшити рух» не ховаються. Якщо скрипт не прийшов за 3 с, CSS показує все сам. */
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+   Без JavaScript не ховаються. Якщо скрипт не прийшов за 3 с, CSS показує все сам. */
+@media (scripting: enabled) {
   [data-intro] {
     opacity: 0;
     animation: intro-fallback 0s 3s forwards;
@@ -96,7 +96,7 @@
 }
 
 /* Поява при скролі (компонент Reveal): те саме правило для елементів, що ще не зʼявилися */
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+@media (scripting: enabled) {
   [data-reveal-root] [data-reveal]:not([data-reveal-done]) {
     opacity: 0;
     animation: intro-fallback 0s 3s forwards;
@@ -115,11 +115,9 @@
   pointer-events: none;
 }
 
+/* «Зменшити рух»: crossfade лишається, а зміни позиції й розміру миттєві */
 @media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
+  ::view-transition-group(*) {
     animation-duration: 0s !important;
-    animation-delay: 0s !important;
   }
 }

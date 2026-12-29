@@ -19,7 +19,7 @@ function Envelope({ number, name, text }: { number: string; name: string; text: 
     >
       {/* Лист */}
       <span
-        className={`absolute inset-x-3 bottom-0 flex h-2/3 flex-col gap-2 rounded-card bg-surface p-3 text-left transition duration-300 motion-reduce:transition-none group-hover:-translate-y-3/5 group-focus-visible:-translate-y-3/5 ${open ? "-translate-y-3/5" : ""}`}
+        className={`absolute inset-x-3 bottom-0 flex h-2/3 flex-col gap-2 rounded-card bg-surface p-3 text-left transition duration-300 motion-reduce:-translate-y-3/5 motion-reduce:transition-opacity group-hover:-translate-y-3/5 group-focus-visible:-translate-y-3/5 motion-reduce:group-hover:opacity-100 motion-reduce:group-focus-visible:opacity-100 ${open ? "-translate-y-3/5" : "motion-reduce:opacity-0"}`}
       >
         <span className="font-mono text-caption text-accent">{number}</span>
         <span className="text-caption text-ink-muted">{text}</span>
@@ -35,7 +35,7 @@ function Envelope({ number, name, text }: { number: string; name: string; text: 
         aria-hidden
         viewBox="0 0 100 55"
         preserveAspectRatio="none"
-        className={`absolute inset-x-0 top-1/3 h-2/5 w-full fill-accent-soft transition duration-200 motion-reduce:transition-none group-hover:opacity-0 group-focus-visible:opacity-0 ${open ? "opacity-0" : ""}`}
+        className={`absolute inset-x-0 top-1/3 h-2/5 w-full fill-accent-soft transition duration-200 group-hover:opacity-0 group-focus-visible:opacity-0 ${open ? "opacity-0" : ""}`}
       >
         <polygon points="0,0 100,0 50,55" />
       </svg>
