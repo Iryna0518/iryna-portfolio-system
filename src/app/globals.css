@@ -34,7 +34,11 @@
   --text-lead: 1.125rem; /* 18 */
   --text-lead--line-height: 1.55;
   --text-lead--font-weight: 400;
-  --text-title: 2.25rem; /* 36, заголовок першого екрана на телефоні */
+  --text-subtitle: 1.5rem; /* 24, заголовки розділів кейсу на телефоні */
+  --text-subtitle--line-height: 1.25;
+  --text-subtitle--letter-spacing: -0.01em;
+  --text-subtitle--font-weight: 500;
+  --text-title: 2.25rem; /* 36, заголовок першого екрана й кейсу на телефоні */
   --text-title--line-height: 1.15;
   --text-title--letter-spacing: -0.02em;
   --text-title--font-weight: 500;

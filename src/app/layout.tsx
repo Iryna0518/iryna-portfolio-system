@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { siteText } from "@/content/site";
+import { siteText, siteUrl } from "@/content/site";
 import { Footer } from "@/sections/Footer";
 import { Header } from "@/sections/Header";
 import { PreviewBanner } from "@/sections/PreviewBanner";
@@ -8,6 +8,7 @@ import { fontVariables } from "./fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: siteText.uk.title,
   description: siteText.uk.description,
 };

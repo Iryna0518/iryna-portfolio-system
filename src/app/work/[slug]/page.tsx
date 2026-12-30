@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { PageFade } from "@/components/motion/PageFade";
 import { notFound } from "next/navigation";
+import { paths } from "@/content/site";
+import { languageLinks } from "@/lib/seo";
 import { getPreview, type Preview } from "@/lib/preview";
 import { getCase, getCaseCards, getPublishedSlugs, workImage } from "@/lib/work";
 import { WorkCase } from "@/sections/WorkCase";
@@ -26,6 +28,7 @@ async function caseMetadata(slug: string, preview: Preview | null): Promise<Meta
   return {
     title: entry.title,
     description: entry.summary,
+    alternates: languageLinks({ uk: `${paths.work.uk}/${slug}`, en: `${paths.work.en}/${slug}` }, "uk"),
     openGraph: { title: entry.title, description: entry.summary, images: image ? [image.src] : undefined },
   };
 }

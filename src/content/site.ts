@@ -1,5 +1,8 @@
 import type { Locale } from "./locale";
 
+/** Адреса опублікованого сайту: для sitemap, canonical і мовних посилань. */
+export const siteUrl = "https://iryna-portfolio-system.vercel.app";
+
 export type NavKey = "home" | "works" | "process" | "about" | "contacts";
 
 /** Адреси сторінок для кожної мови. */
@@ -38,7 +41,7 @@ export const siteText: Record<
 > = {
   uk: {
     title: "UI/UX-дизайнерка — портфоліо",
-    description: "Портфоліо UI/UX-дизайнерки",
+    description: "Портфоліо UI/UX-дизайнерки: кейси мобільних застосунків і вебсайтів, від дослідження до готових екранів.",
     navLabel: "Основна навігація",
     menu: "Меню",
     close: "Закрити",
@@ -53,7 +56,7 @@ export const siteText: Record<
   },
   en: {
     title: "UI/UX designer — portfolio",
-    description: "Portfolio of a UI/UX designer",
+    description: "UI/UX designer portfolio: mobile app and website case studies, from research to final screens.",
     navLabel: "Main navigation",
     menu: "Menu",
     close: "Close",

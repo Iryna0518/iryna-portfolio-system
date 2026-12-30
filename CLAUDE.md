@@ -21,7 +21,7 @@
 
 - Кольори: `canvas`, `surface`, `line`, `accent`, `accent-soft`, `ink`, `ink-muted`, `danger`, `selection`. Межа поля й кнопки без заливки: `ink-muted`, не `line`.
 - Радіуси: `rounded-control`, `rounded-card`, `rounded-panel`.
-- Текст: `text-caption`, `text-body-sm`, `text-body`, `text-lead`, `text-title` (заголовок першого екрана на телефоні), `text-heading`, `text-display`. Шрифти: `font-heading` (Geologica), `font-sans` (Manrope), `font-mono` (IBM Plex Mono).
+- Текст: `text-caption`, `text-body-sm`, `text-body`, `text-lead`, `text-subtitle` (заголовки розділів кейсу на телефоні), `text-title` (заголовок першого екрана й кейсу на телефоні), `text-heading`, `text-display`. Шрифти: `font-heading` (Geologica), `font-sans` (Manrope), `font-mono` (IBM Plex Mono).
 - Пропорції: `aspect-cover`, `aspect-cover-main`, `aspect-portrait`, `aspect-panel`.
 - Відступи: тільки 8, 12, 16, 24, 32 px (числа 2, 3, 4, 6, 8). Ширина контенту `max-w-content`, відстань між секціями `py-section`.
 - Темна тема: ті самі токени з іншими значеннями в `:root[data-theme="dark"]` поруч з `@theme`. Нові кольори додавай в обидва місця. Компоненти про тему не знають, `dark:` не пиши.

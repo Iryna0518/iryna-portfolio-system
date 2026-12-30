@@ -32,7 +32,7 @@ export async function WorkCase({ slug, lang, preview }: { slug: string; lang: Lo
             <header className="flex flex-col items-start gap-4">
               {entry.draft && <p className="font-mono text-caption text-danger">{text.draft}</p>}
               <p data-intro="label" className="font-mono text-caption text-ink-muted">{text.types[entry.type]}</p>
-              <h1 data-intro="title" id="case-title" className="font-heading text-heading text-ink lg:text-display">
+              <h1 data-intro="title" id="case-title" className="font-heading text-title text-ink md:text-heading lg:text-display">
                 <Words text={fields.title} />
               </h1>
               <p data-intro="text" className="text-lead text-ink-muted">{fields.summary}</p>
@@ -53,11 +53,11 @@ export async function WorkCase({ slug, lang, preview }: { slug: string; lang: Lo
               </div>
             )}
           </Intro>
-          <CaseText node={node} preview={preview} />
+          <CaseText node={node} preview={preview} openLabel={text.openImage} />
           {hasOther && (
             <section aria-labelledby="other-title" className="flex flex-col gap-6 pt-8">
               <Line />
-              <h2 data-reveal="title" id="other-title" className="font-heading text-heading text-ink">
+              <h2 data-reveal="title" id="other-title" className="font-heading text-subtitle text-ink md:text-heading">
                 <Words text={text.other} />
               </h2>
               <WorkList lang={lang} exclude={slug} preview={preview} />

@@ -3,8 +3,9 @@ import type { Locale } from "./locale";
 /** Тексти сторінки «Про мене»: українські дослівно з плану сайту, англійські (крім позиціонування) це переклад, його варто вичитати. */
 const uk = {
   metaTitle: "Про мене — UI/UX-дизайнерка",
+  metaDescription: "UI/UX-дизайнерка: навчання, інструменти, підхід до роботи та яку позицію шукаю.",
   title: "Про мене",
-  lead: "Мене звати Ірина Штенцова. Я UI/UX-дизайнерка. Проєктую акуратні інтерфейси на основі проблем користувачів, від дослідження до клікабельного прототипу, і збираю їх у Figma з компонентів та стилів, щоб їх було зручно передавати в розробку.",
+  lead: "Мене звати Ірина Штенцова. Я UI/UX-дизайнерка. Проєктую акуратні інтерфейси на основі проблем користувачів, від дослідження до готових екранів, і збираю їх у Figma з компонентів та стилів, щоб їх було зручно передавати в розробку.",
   certificates: {
     title: "Навчання",
     text: "Сертифікати з UI/UX-дизайну:",
@@ -16,7 +17,7 @@ const uk = {
   },
   process: {
     title: "Як я працюю",
-    text: "Починаю з проблеми користувача: дивлюся конкурентів, складаю персони й CJM. Далі вайрфрейми, UI та клікабельний прототип.",
+    text: "Починаю з проблеми користувача: дивлюся конкурентів, складаю персони й CJM. Далі структура, сценарії та UI.",
     link: "Усі шість кроків на головній",
   },
   seeking: {
@@ -28,8 +29,9 @@ const uk = {
 
 const en: typeof uk = {
   metaTitle: "About — UI/UX designer",
+  metaDescription: "UI/UX designer: education, tools, way of working and the role I am looking for.",
   title: "About me",
-  lead: "My name is Iryna Shtentsova. I’m a UI/UX designer. I design clean interfaces around user problems, from research to a clickable prototype, and organize them in Figma with components and styles, so they’re easy to hand off to developers.",
+  lead: "My name is Iryna Shtentsova. I’m a UI/UX designer. I design clean interfaces around user problems, from research to final screens, and organize them in Figma with components and styles, so they’re easy to hand off to developers.",
   certificates: {
     title: "Education",
     text: "UI/UX design certificates:",
@@ -41,7 +43,7 @@ const en: typeof uk = {
   },
   process: {
     title: "How I work",
-    text: "I start with the user’s problem: I study competitors and build personas and a CJM. Then come wireframes, UI and a clickable prototype.",
+    text: "I start with the user’s problem: I study competitors and build personas and a CJM. Then come structure, user flows and UI.",
     link: "All six steps on the home page",
   },
   seeking: {

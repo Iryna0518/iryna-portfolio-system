@@ -48,11 +48,11 @@ const en: typeof uk = {
 export const contactText: Record<Locale, typeof uk> = { uk, en };
 
 /** Канали зв'язку. Показуються лише ті, де вже є посилання.
- *  LinkedIn і Behance поки заглушки (головні сторінки сервісів): заміни на свої профілі. */
+ *  Встав посилання на свої профілі: без посилання кнопки немає. */
 export const contactChannels = [
   { label: "Telegram", href: "" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/" },
-  { label: "Behance", href: "https://www.behance.net/" },
+  { label: "LinkedIn", href: "" },
+  { label: "Behance", href: "" },
 ];
 
 /** Пошта для зв'язку. Показується у футері. */
@@ -67,10 +67,11 @@ export const footerText: Record<Locale, { title: string }> = {
 /** Тексти сторінки «Контакти». */
 export const contactPageText: Record<
   Locale,
-  { metaTitle: string; title: string; reply: string; copy: string; copied: string }
+  { metaTitle: string; metaDescription: string; title: string; reply: string; copy: string; copied: string }
 > = {
   uk: {
     metaTitle: "Контакти — UI/UX-дизайнерка",
+    metaDescription: "Напишіть мені про вакансію чи проєкт: пошта й форма. Відповідаю протягом 1–2 робочих днів.",
     title: "Контакти",
     reply: "Відповідаю протягом 1–2 робочих днів.",
     copy: "Скопіювати пошту",
@@ -78,6 +79,7 @@ export const contactPageText: Record<
   },
   en: {
     metaTitle: "Contact — UI/UX designer",
+    metaDescription: "Write to me about a position or project by email or form. I reply within 1–2 working days.",
     title: "Contact",
     reply: "I reply within 1–2 working days.",
     copy: "Copy email",

@@ -8,8 +8,8 @@ import { workImage } from "@/lib/work";
 const heading = "pt-4 font-heading text-ink";
 
 const classes: Record<string, string> = {
-  h1: `${heading} text-heading`,
-  h2: `${heading} text-heading`,
+  h1: `${heading} text-subtitle md:text-heading`,
+  h2: `${heading} text-subtitle md:text-heading`,
   h3: `${heading} text-lead font-medium`,
   h4: `${heading} text-body font-medium`,
   h5: `${heading} text-body font-medium`,
@@ -25,7 +25,7 @@ const classes: Record<string, string> = {
   hr: "border-line",
 };
 
-async function render(node: RenderableTreeNode, key: number, preview: Preview | null): Promise<ReactNode> {
+async function render(node: RenderableTreeNode, key: number, preview: Preview | null, openLabel: string): Promise<ReactNode> {
   if (!Markdoc.Tag.isTag(node)) return typeof node === "string" || typeof node === "number" ? node : null;
 
   const { name, attributes, children } = node;
@@ -34,16 +34,26 @@ async function render(node: RenderableTreeNode, key: number, preview: Preview | 
   const tag = name === "h1" ? "h2" : name === "article" ? "div" : name;
 
   if (tag === "img") {
-    // span, а не div: картинка стоїть усередині абзацу
+    const image = await workImage(attributes.src, preview);
+    // span, а не div: картинка стоїть усередині абзацу.
+    // Посилання на оригінал: дрібний текст на схемах можна збільшити
     return (
       <span key={key} data-reveal="media" data-parallax="move" className="block">
-        <Image
-          src={await workImage(attributes.src, preview)}
-          unoptimized={Boolean(preview?.ref)}
-          alt={attributes.alt ?? ""}
-          sizes="(min-width: 1024px) 66vw, 100vw"
-          className="h-auto w-full rounded-card"
-        />
+        <a
+          href={typeof image === "string" ? image : image.src}
+          target="_blank"
+          rel="noopener"
+          className="flex flex-col items-start gap-2 rounded-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-selection"
+        >
+          <Image
+            src={image}
+            unoptimized={Boolean(preview?.ref)}
+            alt={attributes.alt ?? ""}
+            sizes="(min-width: 1024px) 66vw, 100vw"
+            className="h-auto w-full rounded-card"
+          />
+          <span className="font-mono text-caption text-ink-muted underline underline-offset-4">{openLabel}</span>
+        </a>
       </span>
     );
   }
@@ -61,13 +71,13 @@ async function render(node: RenderableTreeNode, key: number, preview: Preview | 
   const nested =
     props["data-reveal"] === "title"
       ? [createElement(Words, { key: "words", text: children.join("") })]
-      : await Promise.all(children.map((child, index) => render(child, index, preview)));
+      : await Promise.all(children.map((child, index) => render(child, index, preview, openLabel)));
   return createElement(tag, props, ...(nested.length ? [nested] : []));
 }
 
 /** Текст кейсу з Keystatic, оформлений токенами. */
-export async function CaseText({ node, preview }: { node: Node; preview: Preview | null }) {
+export async function CaseText({ node, preview, openLabel }: { node: Node; preview: Preview | null; openLabel: string }) {
   const tree = Markdoc.transform(node);
   const content = Markdoc.Tag.isTag(tree) ? tree.children : [];
-  return <div className="flex flex-col gap-4">{await Promise.all(content.map((child, index) => render(child, index, preview)))}</div>;
+  return <div className="flex flex-col gap-4">{await Promise.all(content.map((child, index) => render(child, index, preview, openLabel)))}</div>;
 }

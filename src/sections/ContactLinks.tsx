@@ -57,7 +57,7 @@ export function ContactLinks({ lang }: { lang: Locale }) {
                 </span>
               </div>
             </div>
-            <ul className="grid gap-4 md:grid-cols-2">
+            {channels.length > 0 && <ul className="grid gap-4 md:grid-cols-2">
               {channels.map((channel, index) => (
                 <li key={channel.label} className="flex flex-col items-start gap-6 rounded-card bg-surface p-4 md:p-6">
                   <span className="font-mono text-caption text-accent">{`0${index + 1}`}</span>
@@ -66,7 +66,7 @@ export function ContactLinks({ lang }: { lang: Locale }) {
                   </Button>
                 </li>
               ))}
-            </ul>
+            </ul>}
           </div>
         </div>
       </section>
