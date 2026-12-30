@@ -64,13 +64,10 @@ export const footerText: Record<Locale, { title: string }> = {
   en: { title: "Contact" },
 };
 
-/** PDF з портфоліо в public/. Поки заглушка: заміни файл на справжній. */
-export const portfolioPdf = "/portfolio.pdf";
-
 /** Тексти сторінки «Контакти». */
 export const contactPageText: Record<
   Locale,
-  { metaTitle: string; title: string; reply: string; copy: string; copied: string; pdf: string }
+  { metaTitle: string; title: string; reply: string; copy: string; copied: string }
 > = {
   uk: {
     metaTitle: "Контакти — UI/UX-дизайнерка",
@@ -78,7 +75,6 @@ export const contactPageText: Record<
     reply: "Відповідаю протягом 1–2 робочих днів.",
     copy: "Скопіювати пошту",
     copied: "Скопійовано",
-    pdf: "Портфоліо (PDF)",
   },
   en: {
     metaTitle: "Contact — UI/UX designer",
@@ -86,6 +82,5 @@ export const contactPageText: Record<
     reply: "I reply within 1–2 working days.",
     copy: "Copy email",
     copied: "Copied",
-    pdf: "Portfolio (PDF)",
   },
 };

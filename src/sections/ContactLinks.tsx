@@ -4,11 +4,11 @@ import { Intro } from "@/components/motion/Intro";
 import { Words } from "@/components/motion/Words";
 import { useState } from "react";
 import { Button } from "@/components/Button";
-import { contactChannels, contactEmail, contactPageText, contactText, portfolioPdf } from "@/content/contact";
+import { contactChannels, contactEmail, contactPageText, contactText } from "@/content/contact";
 import { heroText } from "@/content/hero";
 import type { Locale } from "@/content/locale";
 
-/** «Контакти»: заголовок, пошта з копіюванням, профілі й PDF з портфоліо. */
+/** «Контакти»: заголовок, пошта з копіюванням і профілі. */
 export function ContactLinks({ lang }: { lang: Locale }) {
   const text = contactPageText[lang];
   const channels = contactChannels.filter((channel) => channel.href);
@@ -37,11 +37,6 @@ export function ContactLinks({ lang }: { lang: Locale }) {
             </h1>
             <p data-intro="text" className="text-lead text-ink-muted">{contactText[lang].lead}</p>
             <p data-intro="text" className="text-body text-ink">{text.reply}</p>
-            <div data-intro="actions">
-              <Button href={portfolioPdf} size="lg">
-                {text.pdf}
-              </Button>
-            </div>
           </div>
 
           <div data-intro="media" className="flex flex-col gap-4 rounded-panel bg-accent-soft p-4 md:p-8">

@@ -81,6 +81,31 @@ export default config({
             image: { directory: "src/assets/work", publicPath: "@/assets/work/" },
           },
         }),
+        titleEn: fields.text({
+          label: "Project title (English)",
+          description: "Shown on /en. Empty: the Ukrainian title is used.",
+        }),
+        roleEn: fields.text({ label: "Your role (English)", description: "Example: UI/UX designer · student project" }),
+        tagsEn: fields.array(fields.text({ label: "Tag", validation: { isRequired: true } }), {
+          label: "Tags (English)",
+          description: "Same tags as above, in English.",
+          itemLabel: (props) => props.value,
+          validation: { length: { max: 4 } },
+        }),
+        summaryEn: fields.text({
+          label: "Short description (English)",
+          description: "Up to 160 characters.",
+          multiline: true,
+          validation: { length: { max: 160 } },
+        }),
+        coverAltEn: fields.text({ label: "Cover description (English)" }),
+        contentEn: fields.markdoc({
+          label: "Case study text (English)",
+          description: "Same sections as the Ukrainian text. Upload the images here too.",
+          options: {
+            image: { directory: "src/assets/work", publicPath: "@/assets/work/" },
+          },
+        }),
         cover: fields.image({
           label: "Cover image",
           description: "Picture on the project card. WebP, 3:2, for example 1500 × 1000 px.",

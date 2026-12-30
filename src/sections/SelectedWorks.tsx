@@ -25,7 +25,7 @@ async function Cards({ lang, preview }: { lang: Locale; preview: Preview | null 
           <h2 data-reveal="title" id="works-title" className="font-heading text-heading text-ink">
             <Words text={homeText[lang].works.title} />
           </h2>
-          <WorkList preview={preview} />
+          <WorkList lang={lang} preview={preview} />
         </div>
       </section>
     </Reveal>

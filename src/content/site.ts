@@ -5,6 +5,7 @@ export type NavKey = "home" | "works" | "process" | "about" | "contacts";
 /** Адреси сторінок для кожної мови. */
 export const paths = {
   home: { uk: "/", en: "/en" },
+  work: { uk: "/work", en: "/en/work" },
   about: { uk: "/about", en: "/en/about" },
   contact: { uk: "/contact", en: "/en/contact" },
 } as const;
@@ -14,8 +15,7 @@ export function navItems(lang: Locale) {
   const home = paths.home[lang];
   const hrefs: Record<NavKey, string> = {
     home,
-    // Сторінка робіт поки лише українською
-    works: lang === "uk" ? "/work" : `${home}#works`,
+    works: paths.work[lang],
     process: `${home}#process`,
     about: paths.about[lang],
     contacts: paths.contact[lang],

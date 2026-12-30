@@ -21,7 +21,10 @@ export function Header() {
   // Адмінка Keystatic має власний інтерфейс на весь екран
   if (pathname.startsWith("/keystatic")) return null;
 
+  // Та сама сторінка іншою мовою: кейси мають однакову адресу під /work і /en/work
   const page = pathname === paths.about[lang] ? "about" : pathname === paths.contact[lang] ? "contact" : "home";
+  const rest = pathname.startsWith(paths.work[lang]) ? pathname.slice(paths.work[lang].length) : null;
+  const switchPaths = rest === null ? paths[page] : { uk: paths.work.uk + rest, en: paths.work.en + rest };
 
   return (
     <header id="nav" className="px-6 py-6">
@@ -30,7 +33,7 @@ export function Header() {
           <Navigation items={navItems(lang)} activeHref={pathname} label={text.navLabel} menuLabel={text.menu} closeLabel={text.close} />
         </div>
         <div className="flex items-center gap-3">
-          <LanguageSwitch lang={lang} paths={paths[page]} />
+          <LanguageSwitch lang={lang} paths={switchPaths} />
           <ThemeToggle label={text.themeLabel} />
         </div>
       </div>

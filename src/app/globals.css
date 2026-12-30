@@ -34,6 +34,10 @@
   --text-lead: 1.125rem; /* 18 */
   --text-lead--line-height: 1.55;
   --text-lead--font-weight: 400;
+  --text-title: 2.25rem; /* 36, заголовок першого екрана на телефоні */
+  --text-title--line-height: 1.15;
+  --text-title--letter-spacing: -0.02em;
+  --text-title--font-weight: 500;
   --text-heading: 3.25rem; /* 52, заголовки секцій (з Figma) */
   --text-heading--line-height: 1.1;
   --text-heading--letter-spacing: -0.03em;

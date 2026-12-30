@@ -56,7 +56,7 @@ export function Hero({ lang }: { lang: Locale }) {
     <Intro>
       <section id="hero" className="px-6 pb-section pt-8">
         <div className="mx-auto grid max-w-content items-center gap-8 lg:grid-cols-2">
-          <div className="flex flex-col items-start gap-6">
+          <div className="flex flex-col items-start gap-3 md:gap-6">
             <p data-intro="label" className="inline-flex items-center gap-2 rounded-control border border-line bg-surface px-4 py-2 text-body-sm font-medium">
               <span
                 aria-hidden
@@ -73,7 +73,7 @@ export function Hero({ lang }: { lang: Locale }) {
               </SelectionFrame>
             </div>
 
-            <h1 data-intro="title" className="font-heading text-heading text-ink lg:text-display">
+            <h1 data-intro="title" className="font-heading text-title text-ink md:text-heading lg:text-display">
               <Words text={text.title} />
             </h1>
 

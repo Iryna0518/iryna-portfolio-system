@@ -26,7 +26,7 @@ async function Index({ lang, preview }: { lang: Locale; preview: Preview | null 
               <Words text={text.list} />
             </h1>
             <Reveal>
-              {count ? <WorkList preview={preview} /> : <p className="text-body text-ink-muted">{text.empty}</p>}
+              {count ? <WorkList lang={lang} preview={preview} /> : <p className="text-body text-ink-muted">{text.empty}</p>}
             </Reveal>
           </div>
         </section>

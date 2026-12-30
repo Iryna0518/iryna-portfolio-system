@@ -2,6 +2,7 @@ import { createReader } from "@keystatic/core/reader";
 import { createGitHubReader } from "@keystatic/core/reader/github";
 import type { StaticImageData } from "next/image";
 import config, { repo } from "../../keystatic.config";
+import type { Locale } from "@/content/locale";
 import type { Preview } from "./preview";
 
 const local = createReader(process.cwd(), config);
@@ -21,7 +22,7 @@ export async function getPublishedSlugs() {
 // "use cache": файли читаються під час збірки, і сторінки виходять статичними.
 // У режимі превʼю кеш обходиться, і разом з опублікованими видно чернетки.
 /** Кейси для карток, за полем «Order». */
-export async function getCaseCards(preview: Preview | null) {
+export async function getCaseCards(preview: Preview | null, lang: Locale = "uk") {
   "use cache";
   const all = await reader(preview).collections.work.all();
   return all
@@ -29,14 +30,24 @@ export async function getCaseCards(preview: Preview | null) {
     .sort((a, b) => (a.entry.order ?? 0) - (b.entry.order ?? 0))
     .map(({ slug, entry }) => ({
       slug,
-      title: entry.title,
-      summary: entry.summary,
-      role: entry.role,
+      ...caseFields(entry, lang),
       year: entry.year,
-      tags: [...entry.tags],
       cover: entry.cover,
-      coverAlt: entry.coverAlt,
     }));
+}
+
+type CaseEntry = NonNullable<Awaited<ReturnType<typeof local.collections.work.read>>>;
+
+/** Тексти кейсу потрібною мовою. Незаповнене англійське поле замінюється українським. */
+export function caseFields(entry: Omit<CaseEntry, "title" | "content" | "contentEn"> & { title: string }, lang: Locale) {
+  const en = lang === "en";
+  return {
+    title: (en && entry.titleEn) || entry.title,
+    summary: (en && entry.summaryEn) || entry.summary,
+    role: (en && entry.roleEn) || entry.role,
+    tags: [...(en && entry.tagsEn.length ? entry.tagsEn : entry.tags)],
+    coverAlt: (en && entry.coverAltEn) || entry.coverAlt,
+  };
 }
 
 /** Один кейс. Викликати всередині "use cache". */

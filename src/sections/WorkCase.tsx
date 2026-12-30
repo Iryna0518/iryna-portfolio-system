@@ -7,7 +7,8 @@ import Link from "next/link";
 import type { Locale } from "@/content/locale";
 import { workText } from "@/content/work";
 import type { Preview } from "@/lib/preview";
-import { getCase, getCaseCards, workImage } from "@/lib/work";
+import { paths } from "@/content/site";
+import { caseFields, getCase, getCaseCards, workImage } from "@/lib/work";
 import { CaseText } from "./CaseText";
 import { WorkList } from "./WorkList";
 
@@ -18,7 +19,9 @@ export async function WorkCase({ slug, lang, preview }: { slug: string; lang: Lo
   if (!entry) return null;
 
   const text = workText[lang];
-  const { node } = await entry.content();
+  const fields = caseFields(entry, lang);
+  const translated = lang === "en" ? await entry.contentEn() : null;
+  const { node } = translated?.node.children.length ? translated : await entry.content();
   const hasOther = (await getCaseCards(preview)).some((item) => item.slug !== slug);
 
   return (
@@ -30,11 +33,11 @@ export async function WorkCase({ slug, lang, preview }: { slug: string; lang: Lo
               {entry.draft && <p className="font-mono text-caption text-danger">{text.draft}</p>}
               <p data-intro="label" className="font-mono text-caption text-ink-muted">{text.types[entry.type]}</p>
               <h1 data-intro="title" id="case-title" className="font-heading text-heading text-ink lg:text-display">
-                <Words text={entry.title} />
+                <Words text={fields.title} />
               </h1>
-              <p data-intro="text" className="text-lead text-ink-muted">{entry.summary}</p>
+              <p data-intro="text" className="text-lead text-ink-muted">{fields.summary}</p>
               <p data-intro="text" className="font-mono text-caption text-ink-muted">
-                {[entry.role, entry.year, ...entry.tags].join(" · ")}
+                {[fields.role, entry.year, ...fields.tags].join(" · ")}
               </p>
             </header>
             {entry.cover && (
@@ -42,7 +45,7 @@ export async function WorkCase({ slug, lang, preview }: { slug: string; lang: Lo
                 <Image
                   src={await workImage(entry.cover, preview)}
                   unoptimized={Boolean(preview?.ref)}
-                  alt={entry.coverAlt}
+                  alt={fields.coverAlt}
                   preload
                   sizes="100vw"
                   className="h-auto w-full rounded-panel"
@@ -57,11 +60,11 @@ export async function WorkCase({ slug, lang, preview }: { slug: string; lang: Lo
               <h2 data-reveal="title" id="other-title" className="font-heading text-heading text-ink">
                 <Words text={text.other} />
               </h2>
-              <WorkList exclude={slug} preview={preview} />
+              <WorkList lang={lang} exclude={slug} preview={preview} />
             </section>
           )}
           <Link
-            href="/work"
+            href={paths.work[lang]}
             data-reveal="item"
             className="self-start py-1 text-body text-ink underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-selection"
           >
