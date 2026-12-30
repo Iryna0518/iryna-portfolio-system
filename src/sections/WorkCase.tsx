@@ -31,12 +31,12 @@ export async function WorkCase({ slug, lang, preview }: { slug: string; lang: Lo
           <Intro>
             <header className="flex flex-col items-start gap-4">
               {entry.draft && <p className="font-mono text-caption text-danger">{text.draft}</p>}
-              <p data-intro="label" className="font-mono text-caption text-ink-muted">{text.types[entry.type]}</p>
-              <h1 data-intro="title" id="case-title" className="font-heading text-title text-ink md:text-heading lg:text-display">
-                <Words text={fields.title} />
+              <p className="font-mono text-caption text-ink-muted">{text.types[entry.type]}</p>
+              <h1 id="case-title" className="font-heading text-title text-ink md:text-heading lg:text-display">
+                {fields.title}
               </h1>
-              <p data-intro="text" className="text-lead text-ink-muted">{fields.summary}</p>
-              <p data-intro="text" className="font-mono text-caption text-ink-muted">
+              <p className="text-lead text-ink-muted">{fields.summary}</p>
+              <p className="font-mono text-caption text-ink-muted">
                 {[fields.role, entry.year, ...fields.tags].join(" · ")}
               </p>
             </header>

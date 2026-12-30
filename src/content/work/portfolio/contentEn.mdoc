@@ -1,51 +1,100 @@
+A personal course project. The design decisions and copy are mine, the code was written with the help of Claude Code; there was no team.
+
 ## In short
 
-- **Task:** show a recruiter in 30 seconds who I am and what I can do, and lead them to the case studies.
-- **My role:** positioning, structure, visual style and copy. The code was written with the help of Claude Code.
-- **Outcome:** a live site in two languages with light and dark themes, a design system and an admin panel for case studies.
+A portfolio site in two languages, so that a recruiter can see in 30 seconds who I am and what I can do, and open the case studies. It is live, with light and dark themes, a design system and an admin panel for cases.
 
-## The problem
+## Task and constraints
 
-I am looking for a Junior UI/UX role or an internship. An employer needs to quickly understand what I do, see my work and write to me. Separate Figma files don’t do that.
+I am looking for a Junior UI/UX role or an internship. An employer needs to quickly understand what I do, see my work and write to me.
 
-## Plan and structure
+- I run the project on my own.
+- All case studies are student work without a client.
+- My résumé and photo are not ready yet, so they are not on the site.
+- My English is B1, so the English copy needs proofreading.
 
-I started with a positioning statement and a list of pages: home, work, case study, about and contact. Case studies follow one outline: task, research, screens, takeaways.
+## Tools and what they did
 
-## Visual style
+- **Figma:** the first screen design.
+- **Claude Code:** the site code, checks, copy drafts.
+- **Next.js and Tailwind CSS:** the site and design system tokens.
+- **Storybook:** catalogue of components and tokens.
+- **Keystatic:** admin panel for cases.
+- **GSAP:** animations and draggable elements.
+- **GitHub and Vercel:** repository and hosting.
 
-The idea is to show that I work in Figma: selection frames, cursors and a canvas of components on the first screen. Fonts: Geologica for headings, Manrope for text, IBM Plex Mono for labels. There is a light and a dark theme.
+## Key decisions
+
+### First screen: a canvas of components
+
+Rejected option: a phone mockup with the Teleport app. I wanted to show the design system.
 
 ![Home page in light and dark themes](@/assets/work/portfolio/contentEn/themes.webp)
 
-## How I work — right on the home page
+### My own code instead of a site builder
 
-The six steps of my process are envelopes you can open.
-
-![The How I work block: six envelopes with steps](@/assets/work/portfolio/contentEn/process.webp)
-
-## Design system
-
-Colours, type sizes and spacing are tokens kept in one place. The components are built from them: button, work card, navigation, form field, language and theme switches. Everything is collected in Storybook.
+Rejected options: Framer, Webflow, Tilda, Readymag. Tokens, components and the admin panel now live in one project.
 
 ![Tokens page in Storybook: colours with descriptions](@/assets/work/portfolio/contentEn/tokens.webp)
 
-## Phone and accessibility
+### A smaller heading on phones
 
-- On a narrow screen the menu collapses into a button and blocks stack in one column.
-- Every focus state is visible from the keyboard.
-- With “reduce motion” enabled in the system, animations don’t move elements.
+Rejected option: one large heading at every width. On a phone it took six lines and the “Write to me” button was not visible on the first screen.
 
 ![Phone versions of the home, work and about pages](@/assets/work/portfolio/contentEn/mobile.webp)
 
-## Decisions
+## Prompts: what came out and what I changed
 
-- **“Write to me” didn’t fit on the first phone screen:** the heading is smaller on mobile.
+The quotes are verbatim from my Claude Code sessions, in Ukrainian.
 
-- **Small text on diagrams in case studies:** images open at full size.
+### The How I work block
 
-- **A site for different employers:** every page has a Ukrainian and an English version.
+> давай зробимо трохи більш візуально зараз сухі та базові блоки. онови візуалізацію. зібрала кілька референсів. перший цікава картинка та структура, другий цікаві елементи, третій ідея розміщеннґ та візуалізації. зроби на основі референсів кілька варіацій блоку
 
-- **New cases without code changes:** they are added in the admin panel, with drafts and preview.
+**Result:** several variants of the block instead of a dry list. The prompt asked for a more visual block based on my references.
 
-  ##
+**What I changed:** with the next prompt I chose one: the envelopes.
+
+![The How I work block: six envelopes with steps](@/assets/work/portfolio/contentEn/process.webp)
+
+### Dragging on the first screen
+
+> перероби зображення на головноній сторінці з лементамі в хіросекшен під ефект перетягування, щоб можна було перегтягувати графічні елементи елементи на зображенні і воно було більш інтерактивно
+
+**Result:** cards, buttons and cursors can be dragged with a mouse; dragging is off on phones so it does not block scrolling.
+
+**What I changed:** with the next prompt I asked for the elements to grow as when pressed.
+
+### First screen on a phone
+
+> 1.  «Портфоліо (PDF)»прибери кнопку 2. На телефоні «Написати мені» не видно на першому екрані. Заголовок займає шість рядків, тож варто зменшити його на вузьких екранах. виправ
+
+**Result:** the PDF button was removed, the heading got smaller and “Write to me” is visible on the first screen.
+
+**What I changed:** after checking the live site I asked for improvements on other pages, including smaller headings in case studies.
+
+## Where AI did not help
+
+When I asked to add Storybook to the site, the `/storybook/` address did not open. The AI had only checked the build locally, while on Vercel it failed because there was no `public` folder. I noticed it myself on the live address and asked for a fix.
+
+## Week 1 plan and the result
+
+### What I planned
+
+A phone mockup with Teleport on the first screen, contacts only in the footer, a site builder or simple code.
+
+### What I got
+
+A canvas of components on the first screen, a separate contact page, a Next.js site with a design system and an admin panel.
+
+### What changed and why
+
+The canvas replaced the phone mockup because I wanted to show the design system. A separate contact page and an admin panel were also added.
+
+## Result and how I would measure it
+
+The site is live. To check that it does its job, I will ask a few people to open it and within 30 seconds say who I am, find a case and a way to contact me. I will also count messages from the form.
+
+## Takeaways
+
+A design system made changes easier: new pages are built from the same tokens and components. Fixes need checking on the live address and on a phone, not only locally. Next I will add a photo, a résumé and profile links.

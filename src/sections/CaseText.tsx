@@ -1,4 +1,3 @@
-import { Words } from "@/components/motion/Words";
 import Markdoc, { type Node, type RenderableTreeNode } from "@markdoc/markdoc";
 import Image from "next/image";
 import { createElement, type ReactNode } from "react";
@@ -60,18 +59,9 @@ async function render(node: RenderableTreeNode, key: number, preview: Preview | 
 
   const props: Record<string, unknown> = { key, className: classes[tag] };
   if (tag === "a") props.href = attributes.href;
-  // Поява при скролі: заголовки по словах, лінія зліва направо, решта по черзі.
-  // Абзац із картинкою не позначаємо: картинка зʼявляється сама
-  const hasImage = children.some((child) => Markdoc.Tag.isTag(child) && child.name === "img");
-  const plain = children.every((child) => typeof child === "string");
-  if (tag === "hr") props["data-reveal"] = "line";
-  else if (/^h[2-6]$/.test(tag)) props["data-reveal"] = plain ? "title" : "item";
-  else if (["p", "li", "blockquote", "pre"].includes(tag) && !hasImage) props["data-reveal"] = "item";
-
-  const nested =
-    props["data-reveal"] === "title"
-      ? [createElement(Words, { key: "words", text: children.join("") })]
-      : await Promise.all(children.map((child, index) => render(child, index, preview, openLabel)));
+  // Текст кейсу не анімуємо: його видно одразу, навіть на повільному телефоні.
+  // Зʼявляються лише картинки
+  const nested = await Promise.all(children.map((child, index) => render(child, index, preview, openLabel)));
   return createElement(tag, props, ...(nested.length ? [nested] : []));
 }
 
